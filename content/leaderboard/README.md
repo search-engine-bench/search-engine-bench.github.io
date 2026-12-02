@@ -17,8 +17,7 @@ Antigravity CLI 1.5.2 / high, with 47 scored tasks each. The means are **38.42**
 and **34.02**, respectively. The entries display Vertex AI. Sonnet's
 `rust-bm25-search` and both models' `large-scale-formula-retrieval` use the
 maintainer's OpenRouter reruns, with the route recorded per trial.
-Sonnet costs come from the Claude Code export. Eight community coding
-durations use the span of recorded trajectory timestamps.
+Eight community coding durations use the span of recorded trajectory timestamps.
 
 Argon usage covers all 47 tasks and totals **791,340,865 tokens** across **6,470
 recorded calls**. Vertex AI contributes 46 trials. The OpenRouter Formula trial
@@ -298,8 +297,8 @@ Narrow screens scroll the table horizontally instead of shrinking its text.
   Additional reasoning counters appear in Agent. Reasoning is not added a second
   time. Verifier/task-internal API usage is excluded. Regrading uses original
   coding usage once. Missing values remain missing.
-- Cost sums selected coding responses at the frozen official USD API rates in
-  `official-pricing.json`, updated 2026-11-21. The OpenAI models use standard
+- Cost prices the recorded coding tokens at the frozen official USD API rates in
+  `official-pricing.json`, dated 2026-11-26. The OpenAI models use standard
   processing, 30-minute cache writes and per-request context tiers above 272,000
   input tokens. Kimi K3.1 Pro uses standard USD rates: input/write $2, read $0.20
   and output $10 per million tokens. Kimi K3 uses input/write $3, read $0.30
@@ -318,7 +317,7 @@ Narrow screens scroll the table horizontally instead of shrinking its text.
   deduplicated recorded responses as the final reported token totals and the
   basis for estimated cost. Unrecorded usage is not estimated. Aggregate
   remainders are priced only with a flat tariff; no extra response IDs are invented.
-  The 47 Sonnet selections use the exported Claude Code cost estimates.
+  Verified ATIF token totals can be priced directly at a flat tariff.
   Argon uses native model-response and compaction counters, priced at the
   published November global rates.
   This reporting policy applies to generated pages and `/leaderboard/results.json`;

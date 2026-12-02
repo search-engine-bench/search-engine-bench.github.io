@@ -80,8 +80,13 @@ def calculate(snapshot, usage, prices):
             if (row['requests'] or row.get('aggregate_remainder') is not None or
                     row['tokens'] != trial['tokens'] or row['cost_usd'] != trial.get('harness_reported_cost_usd')):
                 raise ValueError(f'Exported harness summary differs: {trial["id"]}')
-            value = row['cost_usd']
-            costs[trial['id']] = {'cost_usd': None if value is None else str(value),
+            value = None if row['cost_usd'] is None else str(row['cost_usd'])
+            tariff = prices['models'].get(config['model'])
+            if tariff is not None and row['tokens']['total_tokens'] is not None:
+                if tariff.get('long_context'):
+                    raise ValueError('Aggregate usage cannot be priced with per-request context tiers')
+                value = format(request_cost(row['tokens'], tariff), 'f')
+            costs[trial['id']] = {'cost_usd': value,
                                   'response_count': trial['tokens']['response_count']}
             continue
         unique = {}
@@ -139,6 +144,10 @@ def apply_costs(snapshot, supplement, prices, snapshot_sha256, pricing_sha256):
                 (cost is not None and (not cost.is_finite() or cost < 0))):
             raise ValueError(f'Invalid cost coverage: {trial["id"]}')
         trial['cost_usd'] = float(cost) if cost is not None else None
+        if (cost is not None and trial['configuration']['model'] in prices['models']
+                and 'harness_reported_cost_usd' in trial):
+            del trial['harness_reported_cost_usd']
+            trial['usage_note'] = 'Token counts from the recorded ATIF trajectory.'
     snapshot['cost_methodology'] = {'type': 'estimated', **prices,
                                   'usage_sha256': supplement['usage_sha256'],
                                   'pricing_sha256': pricing_sha256}

@@ -51,6 +51,27 @@ class CostTests(unittest.TestCase):
         usage = {**tokens(1000000, 800000, 0, 100000), 'reasoning_output_tokens': None}
         self.assertEqual(costs.request_cost(usage, self.prices['models']['google/gemini-4-argon']), Decimal('1.48'))
 
+    def test_verified_harness_token_totals_use_the_official_flat_tariff(self):
+        snapshot, usage = self.fixture()
+        trial, = snapshot['trials']
+        model = 'anthropic/claude-sonnet-5.5'
+        trial['configuration']['model'] = model
+        trial['tokens'] = {**tokens(12015, 6000, 6000, 239), 'response_count': None}
+        trial['harness_reported_cost_usd'] = 1.23
+        trial['usage_note'] = 'Harness-reported USD estimate.'
+        usage['rows'][0].update(model=model, usage_basis='exported_harness_summary', requests=[],
+                                tokens=trial['tokens'], cost_usd=1.23)
+        result = costs.calculate(snapshot, usage, self.prices)
+        self.assertEqual(result['trial'], {'cost_usd': '0.01802', 'response_count': None})
+        supplement = {'snapshot_id': 'snapshot', 'snapshot_sha256': 's', 'pricing_sha256': 'p',
+                      'usage_sha256': 'u', 'trials': result}
+        enriched, = costs.apply_costs(snapshot, supplement, self.prices, 's', 'p')['trials']
+        self.assertEqual(enriched['cost_usd'], 0.01802)
+        self.assertNotIn('harness_reported_cost_usd', enriched)
+        self.assertIn('ATIF trajectory', enriched['usage_note'])
+        with self.assertRaisesRegex(ValueError, 'per-request context tiers'):
+            costs.calculate(snapshot, usage, {'models': {model: self.luna}})
+
     def fixture(self):
         usage = tokens()
         trial = {'id': 'trial', 'task': 'task', 'configuration': {'model': 'openai/gpt-6-luna', 'effort': 'max'},

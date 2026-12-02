@@ -47,7 +47,7 @@ Argon 用量和发布元数据，当时榜单固定在核验通过的版本
 Sonnet 使用 Claude Code 2.1.309 / max。Argon 使用 Antigravity CLI 1.5.2 / high。
 贡献者提供 91 条选定轨迹。Sonnet 的 `rust-bm25-search` 和两组的
 `large-scale-formula-retrieval` 使用归档中的 OpenRouter 补跑，逐题保留实际路由。
-Sonnet 费用使用 Claude Code 记录的估算。Argon 用量见上方补录记录。
+Argon 用量见上方补录记录。
 8 条贡献者轨迹缺少完整的原始时间戳，耗时使用第一步至最后一步的记录，详情中注明估算依据。
 
 来源固定在 [PR #3](https://github.com/search-swe/search-swe.github.io/pull/3) 的第二轮复评

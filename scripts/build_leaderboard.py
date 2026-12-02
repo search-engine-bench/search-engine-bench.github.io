@@ -102,11 +102,9 @@ def methodology(task_scores=False):
 
 
 def cost_note(snapshot):
-    community = (' Sonnet 5.5 uses Claude Code’s reported estimates.'
-                 if any('harness_reported_cost_usd' in trial for trial in snapshot['trials']) else '')
-    if any(trial.get('usage_evidence') for trial in snapshot['trials']):
-        community += ' Gemini 4 Argon uses the published November global rates.'
-    return f'<p class="cost-note">Cost is estimated from recorded agent tokens at <a href="/content/leaderboard/official-pricing.json">official API rates</a> in USD ({snapshot["cost_methodology"]["as_of"]}; including model-specific cache writes and context rates). DeepSeek uses official off-peak rates for all requests.{community}</p>'
+    community = (' Gemini 4 Argon uses the published November global rates.'
+                 if any(trial.get('usage_evidence') for trial in snapshot['trials']) else '')
+    return f'<p class="cost-note">Cost is estimated from recorded agent tokens at <a href="/content/leaderboard/official-pricing.json">official API rates</a> in USD ({snapshot["cost_methodology"]["as_of"]}), including model-specific cache writes and context rates. DeepSeek uses official off-peak rates for all requests.{community}</p>'
 
 
 def substitution_note(trials, detailed=False):
