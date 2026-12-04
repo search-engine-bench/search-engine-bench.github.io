@@ -4,6 +4,13 @@ The current homepage contains **47 tasks (24 CPU, 23 GPU), eighteen leaderboard
 settings across sixteen models, and 846 selected trials**. Gemini 4 Argon uses
 high effort. The other seventeen settings use max.
 
+The GPU model filter uses the GPU from the selected grading run. In All tasks,
+it retains CPU results and GPU results on the selected model. In GPU, it shows
+matching GPU results only. A rank and Pareto point require full task coverage.
+The maintainer-provided [GPU model records](gpu-models.json) are keyed by trial
+ID and final reward hash. GPU trials without a matching record are labeled
+Unconfirmed.
+
 Claude Fable 5.2 / Claude Code 2.1.309 / max covers all 47 tasks, with Anthropic
 as the direct provider and a mean score of **52.7252430204**. For
 `constrained-molecular-search`, Claude Code switched the session to Opus 5

@@ -119,6 +119,25 @@ class SnapshotTests(unittest.TestCase):
     def setUpClass(cls):
         cls.snapshot = json.loads((build.ROOT / 'content/leaderboard/release.json').read_text())
 
+    def test_gpu_models_are_bound_to_the_selected_reward(self):
+        snapshot = json.loads((build.ROOT / 'content/leaderboard/release.json').read_text())
+        evidence = json.loads((build.ROOT / 'content/leaderboard/gpu-models.json').read_text())
+        build.attach_gpu_models(snapshot, evidence)
+        entries = {entry['id']: entry['model'] for entry in snapshot['entries']}
+        gpu_tasks = {task['name'] for task in snapshot['tasks'] if task['hardware'] == 'gpu'}
+        for trial in snapshot['trials']:
+            if trial['task'] not in gpu_tasks:
+                self.assertNotIn('gpu_model', trial)
+                continue
+            model = entries[trial['entry']]
+            expected = ('NVIDIA H100 80GB' if model in {'anthropic/claude-sonnet-5.5', 'google/gemini-4-argon'}
+                        else 'NVIDIA A100 40GB')
+            self.assertEqual(trial['gpu_model'], expected)
+        regraded = next(trial for trial in snapshot['trials'] if trial['task'] in gpu_tasks)
+        regraded['reward_sha256'] = '0' * 64
+        build.attach_gpu_models(snapshot, evidence)
+        self.assertIsNone(regraded['gpu_model'])
+
     def test_fixed_coverage_tokens_and_expected_analysis_means(self):
         snapshot = self.snapshot
         expected = {'openai/gpt-6-luna': 13.103099186708066,

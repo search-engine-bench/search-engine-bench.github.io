@@ -54,6 +54,9 @@
   sort.value = [...sort.options].some(o => o.value === requestedSort) ? requestedSort : defaultSort;
   document.querySelector('.controls').hidden = false;
   let scope = ['all', 'cpu', 'gpu'].includes(params.get('scope')) ? params.get('scope') : 'all';
+  const gpuSelect = document.getElementById('gpu-model');
+  if (gpuSelect && [...gpuSelect.options].some(option => option.value === params.get('gpu')))
+    gpuSelect.value = params.get('gpu');
   let view = params.get('view') === 'pareto' ? 'pareto' : 'table';
   const axis = document.getElementById('pareto-x');
   if (axis) axis.value = ['cost', 'tokens', 'time'].includes(params.get('x')) ? params.get('x') : 'cost';
@@ -64,6 +67,10 @@
   }
 
   function update() {
+    const gpu = scope !== 'cpu' ? gpuSelect?.value || '' : '';
+    if (gpuSelect) gpuSelect.closest('label').hidden = scope === 'cpu';
+    document.body.toggleAttribute('data-gpu-filter', Boolean(gpu));
+    if (gpu) params.set('gpu', gpu); else params.delete('gpu');
     params.set('scope', scope);
     if (scope === 'all') params.delete('scope');
     if (input.value.trim()) params.set('q', input.value.trim()); else params.delete('q');
@@ -81,13 +88,19 @@
     }
     history.replaceState(null, '', location.pathname + suffix() + location.hash);
     document.querySelectorAll('[data-scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scope === scope)));
-    const included = data.trials.filter(t => scope === 'all' || tasks.get(t.task).hardware === scope);
+    const included = data.trials.filter(t => {
+      const hardware = tasks.get(t.task).hardware;
+      return (scope === 'all' || hardware === scope) &&
+        (!gpu || hardware === 'cpu' || (t.gpu_model || 'Unconfirmed') === gpu);
+    });
     const query = input.value.trim().toLowerCase();
     const count = data.tasks.filter(t => scope === 'all' || t.hardware === scope).length;
     let ordered;
     if (kind === 'leaderboard') {
       const entries = data.entries.map((e, colorIndex) => ({...e, colorIndex, trials: included.filter(t => t.entry === e.id)})).map(e => ({...e, ...stats(e.trials)}));
-      const ranked = [...entries].sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+      const gpuEntries = gpu ? new Set(included.filter(t => tasks.get(t.task).hardware === 'gpu').map(t => t.entry)) : null;
+      const ranked = entries.filter(e => e.trials.length === count && count > 0)
+        .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
       ranked.forEach((e, i) => { e.rank = i && e.score === ranked[i - 1].score ? ranked[i - 1].rank : i + 1; });
       const [key, direction = 'asc'] = sort.value.split('-');
       const field = key === 'date' ? 'release_date' : key;
@@ -100,28 +113,37 @@
       });
       ordered.forEach(e => {
         const row = rows.find(r => r.dataset.entry === e.id);
-        e.visible = `${e.name} ${e.model} ${e.agent} ${e.effort}`.toLowerCase().includes(query);
+        e.visible = (!gpuEntries || gpuEntries.has(e.id)) &&
+          `${e.name} ${e.model} ${e.agent} ${e.effort}`.toLowerCase().includes(query);
         row.hidden = !e.visible;
-        row.querySelector('.rank').textContent = e.trials.length === count ? e.rank : '—';
+        row.querySelector('.rank').textContent = e.rank ?? '—';
         row.querySelector('.score-value').textContent = e.score == null ? '—' : e.score.toFixed(1);
         row.querySelector('.score-track span').style.width = `${e.score || 0}%`;
         row.querySelector('.coverage').textContent = `${e.trials.length} / ${count}`;
         row.querySelector('.token-cell').textContent = numeric(e.tokens);
         row.querySelector('.token-cell').title = e.tokens == null ? 'Usage unavailable' : `${e.tokens.toLocaleString('en-US')} tokens`;
         row.querySelector('.cost-cell').textContent = money(e.cost);
-        const url = `/leaderboard/entries/${e.id}/` + (params.size ? `?${new URLSearchParams({boardState: params.toString(), ...(scope !== 'all' ? {scope} : {})})}` : '');
+        const url = `/leaderboard/entries/${e.id}/` + (params.size ? `?${new URLSearchParams({
+          boardState: params.toString(), ...(scope !== 'all' ? {scope} : {}), ...(gpu ? {gpu} : {})
+        })}` : '');
         e.url = url;
         row.dataset.href = url;
         row.querySelectorAll('a').forEach(a => a.href = url);
         tbody.append(row);
       });
-      if (view === 'pareto') window.SearchSwePareto.render(entries.filter(e => e.model !== deepseekModel || e.id === bestDeepSeek), count, axis.value);
-      set('scope-caption', `${scope === 'all' ? 'All' : scope.toUpperCase()} ${count} tasks · one selected evaluation per model, harness and task`);
+      if (view === 'pareto') {
+        const deepseek = gpu ? ranked.find(e => e.model === deepseekModel)?.id : bestDeepSeek;
+        window.SearchSwePareto.render(entries.filter(e => e.model !== deepseekModel || e.id === deepseek), count, axis.value, gpu);
+      }
+      const caption = gpu ? `${gpu} · ${scope === 'all' ? 'CPU and matching GPU results' : 'Matching GPU results'} · ${count} tasks for full coverage`
+        : `${scope === 'all' ? 'All' : scope.toUpperCase()} ${count} tasks · one selected evaluation per model, harness and task`;
+      set('scope-caption', caption);
     } else {
       const [key, direction] = sort.value.split('-');
       const byTask = (a, b) => tasks.get(a.task).hardware.localeCompare(tasks.get(b.task).hardware) || a.task.localeCompare(b.task);
       const tokenField = {tokens: 'total_tokens', input: 'input_tokens', output: 'output_tokens', cached: 'cached_input_tokens'}[key];
       const value = trial => tokenField ? trial.tokens[tokenField] : key === 'time' ? trial.agent_seconds : key === 'cost' ? trial.cost_usd : trial.score;
+      const includedIds = new Set(included.map(t => t.id));
       ordered = [...data.trials].sort((a, b) => {
         if (key === 'task') return byTask(a, b);
         const left = value(a), right = value(b);
@@ -130,7 +152,7 @@
       });
       ordered.forEach(t => {
         const row = rows.find(r => r.dataset.trial === t.id), task = tasks.get(t.task);
-        row.hidden = !(scope === 'all' || task.hardware === scope) || !`${task.title} ${task.name}`.toLowerCase().includes(query);
+        row.hidden = !includedIds.has(t.id) || !`${task.title} ${task.name}`.toLowerCase().includes(query);
         const url = `/leaderboard/trials/${t.id}/` + (params.size ? `?${new URLSearchParams({entryState: params.toString()})}` : '');
         row.dataset.href = url; row.querySelectorAll('a').forEach(a => a.href = url); tbody.append(row);
       });
@@ -147,6 +169,7 @@
     document.querySelector('.empty-state').hidden = rows.some(r => !r.hidden);
   }
   input.addEventListener('input', update); sort.addEventListener('change', update);
+  gpuSelect?.addEventListener('change', update);
   if (axis) axis.addEventListener('change', update);
   document.querySelectorAll('[data-sort-key]').forEach(button => {
     button.disabled = false;

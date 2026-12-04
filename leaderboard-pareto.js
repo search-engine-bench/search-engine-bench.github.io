@@ -40,7 +40,7 @@
     return node;
   }
 
-  function render(entries, taskCount, axis = 'cost') {
+  function render(entries, taskCount, axis = 'cost', gpu = '') {
     const metric = axes[axis];
     const chart = document.getElementById('pareto-chart');
     const legend = document.getElementById('pareto-legend');
@@ -51,8 +51,10 @@
     empty.textContent = `No matching models with recorded ${metric.name} data.`;
     empty.hidden = visible.length > 0;
     const deepseek = entries.find(e => e.model === 'deepseek/deepseek-v4.1-flash-1017');
-    document.getElementById('pareto-note').textContent = metric.note + (deepseek
-      ? ` DeepSeek shows its highest-scoring harness overall (${deepseek.agent}).` : '');
+    document.getElementById('pareto-note').textContent = [metric.note,
+      gpu ? `${gpu} filter. Full coverage requires ${taskCount} tasks.` : '',
+      deepseek ? `DeepSeek shows its highest-scoring harness ${gpu ? 'in this selection' : 'overall'} (${deepseek.agent}).` : '',
+    ].filter(Boolean).join(' ');
     chart.hidden = visible.length === 0;
     if (!visible.length) {
       chart.replaceChildren();

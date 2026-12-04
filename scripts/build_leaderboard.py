@@ -60,6 +60,22 @@ def stats(trials):
             'seconds': mean([t['agent_seconds'] for t in trials])}
 
 
+def attach_gpu_models(snapshot, evidence):
+    """Apply the recorded model only to the matching final grading result."""
+    if evidence['schema'] != 1:
+        raise ValueError('Unsupported GPU model evidence schema')
+    assignments = {}
+    for model, trials in evidence['models'].items():
+        if assignments.keys() & trials.keys():
+            raise ValueError('A trial has more than one GPU model assignment')
+        assignments.update({trial_id: (model, reward_hash) for trial_id, reward_hash in trials.items()})
+    gpu_tasks = {task['name'] for task in snapshot['tasks'] if task['hardware'] == 'gpu'}
+    for trial in snapshot['trials']:
+        if trial['task'] in gpu_tasks:
+            model, reward_hash = assignments.get(trial['id'], (None, None))
+            trial['gpu_model'] = model if reward_hash == trial['reward_sha256'] else None
+
+
 def score_cell(score):
     return f'<span class="score-value">{score:.1f}</span><span class="score-track" aria-hidden="true"><span style="width:{score}%"></span></span>'
 
@@ -71,8 +87,8 @@ def page(title, body, kind, data, snapshot):
 {MARKER}
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} — Search-SWE</title><meta name="description" content="Search-SWE evaluation results and real coding agent trajectories.">
-<link rel="icon" href="/assets/logo.png"><link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/home-sections.css?v=8"><link rel="stylesheet" href="/leaderboard.css?v=26">
-{'<script src="/leaderboard-pareto.js?v=9" defer></script>' if kind == 'leaderboard' else ''}<script src="/leaderboard.js?v=9" defer></script>{'<script src="/trajectory-viewer.js?v=10" defer></script><script src="/trial-files.js?v=4" defer></script>' if kind == 'trial' else ''}</head>
+<link rel="icon" href="/assets/logo.png"><link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/home-sections.css?v=8"><link rel="stylesheet" href="/leaderboard.css?v=27">
+{'<script src="/leaderboard-pareto.js?v=10" defer></script>' if kind == 'leaderboard' else ''}<script src="/leaderboard.js?v=10" defer></script>{'<script src="/trajectory-viewer.js?v=10" defer></script><script src="/trial-files.js?v=4" defer></script>' if kind == 'trial' else ''}</head>
 <body id="top" data-page="{kind}"><a class="skip-link" href="#main-content">Skip to content</a>
 <header class="home-header"><div class="home-header-inner"><a class="home-brand" href="/"><img src="/assets/logo.png" width="32" height="32" alt=""><span>Search-SWE</span></a>
 <nav class="home-nav" aria-label="Main navigation"><a href="/">Overview</a><a href="/evaluation/">Run</a><a href="/leaderboard/" aria-current="page">Leaderboard</a><a href="/tasks/">Tasks</a><a href="https://github.com/VectorSpaceLab/Search-SWE" target="_blank" rel="noreferrer">GitHub ↗</a></nav></div></header>
@@ -89,8 +105,13 @@ def metrics(items, details=None):
         + '</div>' for key, label, value in items) + '</div>'
 
 
-def controls(placeholder, sorts):
+def controls(placeholder, sorts, trials):
+    gpu_models = sorted({t['gpu_model'] or 'Unconfirmed' for t in trials if 'gpu_model' in t})
+    gpu_options = ''.join(f'<option value="{esc(model)}">{esc(model)}</option>' for model in gpu_models)
+    gpu_filter = ('<label class="gpu-label" hidden>GPU model <select id="gpu-model">'
+                  f'<option value="">All GPU models</option>{gpu_options}</select></label>' if gpu_models else '')
     return f'''<div class="controls" hidden><div class="scope" role="group" aria-label="Task hardware scope"><button data-scope="all" aria-pressed="true">All tasks</button><button data-scope="cpu" aria-pressed="false">CPU</button><button data-scope="gpu" aria-pressed="false">GPU</button></div>
+{gpu_filter}
 <label class="search-label"><span class="sr-only">{placeholder}</span><input type="search" id="filter" placeholder="{placeholder}"></label>
 <label class="sort-label">Sort <select id="sort">{''.join(f'<option value="{key}">{label}</option>' for key, label in sorts)}</select></label></div>'''
 
@@ -178,7 +199,7 @@ def leaderboard(snapshot):
     body = f'''<div class="eyebrow">BENCHMARK RESULTS</div>
 <div class="page-heading"><div><h1>Leaderboard</h1><p>Can agents build and optimize search engines</p></div><div class="release-label"><span>Evaluation snapshot</span><strong>{snapshot['observed_at'][:10]}</strong><a href="/leaderboard/releases/{snapshot['id']}/">Fixed snapshot ↗</a></div></div>
 <div class="leaderboard-tabs" role="tablist" aria-label="Leaderboard view" hidden><button type="button" role="tab" id="view-table" data-view="table" aria-controls="panel-table" aria-selected="true">Table</button><button type="button" role="tab" id="view-pareto" data-view="pareto" aria-controls="panel-pareto" aria-selected="false" tabindex="-1">Pareto</button></div>
-{controls('Search model or agent…', [('score-desc','Score: highest first'),('score-asc','Score: lowest first'),('date-desc','Release date: newest first'),('date-asc','Release date: oldest first'),('tokens-desc','Tokens: highest first'),('tokens-asc','Tokens: lowest first'),('cost-asc','Cost: lowest first'),('cost-desc','Cost: highest first'),('name','Model name')])}
+{controls('Search model or agent…', [('score-desc','Score: highest first'),('score-asc','Score: lowest first'),('date-desc','Release date: newest first'),('date-asc','Release date: oldest first'),('tokens-desc','Tokens: highest first'),('tokens-asc','Tokens: lowest first'),('cost-asc','Cost: lowest first'),('cost-desc','Cost: highest first'),('name','Model name')], snapshot['trials'])}
 <section id="panel-table" role="tabpanel" aria-labelledby="view-table"><div class="table-frame"><table class="leaderboard-table"><caption class="sr-only">Model leaderboard</caption><thead><tr><th>Rank</th><th>Model</th><th>Agent</th>{sort_heading('Mean task score (%)', 'score', active=True)}{sort_heading('Release Date', 'date', 'release-date')}<th class="coverage">Tasks</th>{sort_heading('Total tokens', 'tokens', 'token-cell')}{sort_heading('Cost', 'cost', 'cost-cell numeric')}</tr></thead><tbody>{''.join(rows)}</tbody></table><p class="empty-state" hidden>No matching models. Try a different search.</p></div></section>
 <section id="panel-pareto" class="pareto-panel" role="tabpanel" aria-labelledby="view-pareto" hidden><div class="pareto-heading"><div class="pareto-axis-control"><h2><label for="pareto-x">Score vs.</label></h2><select id="pareto-x" aria-label="Pareto x-axis"><option value="cost">Cost</option><option value="tokens">Tokens</option><option value="time">Time</option></select></div><span class="pareto-key">Pareto frontier</span></div><div id="pareto-chart" class="pareto-chart"></div><p id="pareto-empty" class="empty-state" hidden>No matching models with recorded cost data.</p><div id="pareto-legend" class="pareto-legend" aria-label="Models in the chart"></div><p id="pareto-note" class="pareto-note"></p></section>
 <div class="table-caption"><span id="scope-caption">All {len(snapshot['tasks'])} tasks · one selected evaluation per model, harness and task</span><a href="{esc(snapshot.get('download_url', '/content/leaderboard/releases/' + snapshot['id'] + '.json'))}" download>Download results JSON ↓</a></div>
@@ -202,8 +223,9 @@ def entry_page(entry, snapshot):
         route = trial['configuration'].get('provider_route')
         provider_title = f'{provider} via {route}' if route else provider
         image_note = '<br><span class="fineprint image-input-status">Image input error</span>' if image_input_failed(trial) else ''
+        hardware = (trial.get('gpu_model') or 'GPU · Unconfirmed') if task['hardware'] == 'gpu' else 'CPU'
         rows.append(f'''<tr data-trial="{trial['id']}" data-href="/leaderboard/trials/{trial['id']}/"><td><a class="task-title" href="/leaderboard/trials/{trial['id']}/">{esc(task['name'])}</a>{image_note}</td>
-<td class="hardware-cell"><span class="hardware">{task['hardware'].upper()}</span></td><td class="agent-cell">{esc(trial['configuration']['agent'])} <span class="inline-meta">(v{esc(trial['configuration']['version'].removeprefix('v'))})</span></td><td class="provider-cell" title="{esc(provider_title)}">{esc(provider_label)}</td><td class="score-cell numeric"><span class="score-value">{trial['score']:.1f}</span></td><td class="duration-cell numeric" title="Agent execution time">{esc(duration(trial['agent_seconds']))}</td>{token_cells}<td class="cost-cell numeric">{money(trial.get('cost_usd'))}</td><td class="trajectory-cell"><a href="/leaderboard/trials/{trial['id']}/">Trace →</a></td></tr>''')
+<td class="hardware-cell"><span class="hardware">{esc(hardware)}</span></td><td class="agent-cell">{esc(trial['configuration']['agent'])} <span class="inline-meta">(v{esc(trial['configuration']['version'].removeprefix('v'))})</span></td><td class="provider-cell" title="{esc(provider_title)}">{esc(provider_label)}</td><td class="score-cell numeric"><span class="score-value">{trial['score']:.1f}</span></td><td class="duration-cell numeric" title="Agent execution time">{esc(duration(trial['agent_seconds']))}</td>{token_cells}<td class="cost-cell numeric">{money(trial.get('cost_usd'))}</td><td class="trajectory-cell"><a href="/leaderboard/trials/{trial['id']}/">Trace →</a></td></tr>''')
     sorts = [('task', 'Hardware, then task')]
     for key, label in [('score', 'Score'), ('time', 'Agent time'), ('input', 'Input tokens'), ('output', 'Output tokens'), ('cached', 'Cached tokens'), ('tokens', 'Total tokens'), ('cost', 'Cost')]:
         sorts.extend([(f'{key}-desc', f'{label}: highest first'), (f'{key}-asc', f'{label}: lowest first')])
@@ -218,7 +240,7 @@ def entry_page(entry, snapshot):
 <h1>{esc(entry['name'])}</h1><div class="entry-meta"><p class="entry-subtitle">reasoning effort {esc(entry['effort'])}{route_note} <span class="dot">·</span> Last Updated <time datetime="{snapshot['observed_at'][:10]}">{snapshot['observed_at'][:10]}</time></p>
 <div class="id-line"><code>{entry['model']}</code><button class="copy-button" data-copy="{entry['model']}" hidden>Copy model ID</button></div></div>
 {substitution_note(trials)}{image_input_note(trials)}<div class="section-heading"><h2>Task results</h2><a href="/tasks/">Task catalog ↗</a></div>
-{controls('Search tasks…', sorts)}
+{controls('Search tasks…', sorts, trials)}
 <div class="table-frame"><table class="entry-table"><caption class="sr-only">Task results for {esc(entry['name'])}</caption><thead><tr><th>Task</th><th class="hardware-cell">Hardware</th><th class="agent-cell">Agent</th><th class="provider-cell">Provider</th>{sort_heading('Task score (%)', 'score', 'score-cell numeric')}{sort_heading('Agent time', 'time', 'duration-cell numeric')}{sort_heading('Input Tokens', 'input', 'input-tokens numeric')}{sort_heading('Output Tokens', 'output', 'output-tokens numeric')}{sort_heading('Cached Tokens', 'cached', 'cached-tokens numeric')}{sort_heading('Cost', 'cost', 'cost-cell numeric')}<th class="trajectory-cell">Trajectory</th></tr></thead><tbody>{''.join(rows)}</tbody></table><p class="empty-state" hidden>No matching tasks. Try a different search.</p></div>
 <p class="table-caption" id="scope-caption">{len(trials)} selected evaluations · valid zero scores included</p>{methodology(task_scores=True)}{cost_note(snapshot)}'''
     return page(entry['name'], body, 'entry', {'entry': entry, 'tasks': snapshot['tasks'], 'trials': trials}, snapshot)
@@ -270,9 +292,11 @@ def trial_page(trial, entry, snapshot, siblings):
         reward = esc(qualification['reviewed_reward'])
         verifier_html = (f'<dl class="detail-list"><div><dt>Final reward</dt><dd>{reward}</dd></div></dl>'
                          f'<details class="evidence-summary"><summary>Verifier files</summary>{verifier_html}</details>')
+    gpu_label = (f' <span class="dot">·</span> {esc(trial.get("gpu_model") or "Unconfirmed GPU model")}'
+                 if task['hardware'] == 'gpu' else '')
     body = f'''<nav class="breadcrumbs"><a href="/leaderboard/">Leaderboard</a><span>/</span><a id="back-entry" href="/leaderboard/entries/{entry['id']}/">{esc(entry['name'])}</a><span>/ Trial</span></nav>
 <div class="eyebrow">{task['hardware'].upper()} TASK <span class="status-valid">Valid result</span></div><h1 class="trial-title">{esc(task['title'])}</h1>
-<p class="entry-subtitle">{esc(coding_name)} <span class="dot">·</span> {esc(configuration['agent'])} <span class="inline-meta">(v{esc(configuration['version'].removeprefix('v'))})</span> <span class="dot">·</span> reasoning effort {esc(configuration['effort'])}</p>
+<p class="entry-subtitle">{esc(coding_name)} <span class="dot">·</span> {esc(configuration['agent'])} <span class="inline-meta">(v{esc(configuration['version'].removeprefix('v'))})</span> <span class="dot">·</span> reasoning effort {esc(configuration['effort'])}{gpu_label}</p>
 {substitution_note([trial], detailed=True)}{image_input_note([trial], detailed=True)}
 <div class="trial-links"><a href="/tasks/{task['name']}/">Task description ↗</a>{revision}<button id="copy-page" class="copy-button" hidden>Copy link</button><span class="adjacent">{adjacent}</span></div>
 {metrics([('stat-score','Task score (%)',f"{trial['score']:.1f}"),*token_metrics,('stat-time','Agent time',esc(duration(trial['agent_seconds']))),('stat-cost','Cost',money(trial.get('cost_usd'))),('stat-steps','Recorded steps',f"{trial['steps']:,}")], token_detail)}
@@ -301,6 +325,7 @@ def generate(storage=None, production=False):
     supplement = json.loads((ROOT / 'content/leaderboard/costs.json').read_text())
     snapshot = apply_costs(snapshot, supplement, json.loads(pricing),
                            hashlib.sha256(source).hexdigest(), hashlib.sha256(pricing).hexdigest())
+    attach_gpu_models(snapshot, json.loads((ROOT / 'content/leaderboard/gpu-models.json').read_bytes()))
     # Apply the current reporting policy after verifying the immutable source snapshot.
     for trial in snapshot['trials']:
         if 'Final aggregate counter unavailable' in trial.get('usage_note', ''):

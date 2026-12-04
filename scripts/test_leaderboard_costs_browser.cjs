@@ -206,7 +206,48 @@ const compare = direction => (a, b) => a == null ? (b == null ? 0 : 1) :
     const exported = await download.json();
     assert.deepEqual(exported.trials.map(t => t.cost_usd), data.trials.map(t => t.cost_usd));
     assert.equal(exported.cost_methodology.type, 'estimated');
+
     const noJS = await browser.newPage({javaScriptEnabled: false, viewport: {width: 1440, height: 1000}});
+    const h100 = 'NVIDIA H100 80GB', a100 = 'NVIDIA A100 40GB';
+    const gpuTasks = new Set(data.tasks.filter(task => task.hardware === 'gpu').map(task => task.name));
+    for (const [gpu, entries] of [[h100, 2], [a100, 16]]) {
+      await page.locator('#gpu-model').selectOption(gpu);
+      for (const scope of ['all', 'gpu']) {
+        await page.locator(`[data-scope="${scope}"]`).click();
+        const visible = page.locator('tbody tr:visible');
+        assert.equal(await visible.count(), entries);
+        assert.deepEqual(await visible.locator('.coverage').allTextContents(),
+          Array(entries).fill(scope === 'all' ? '47 / 47' : '23 / 23'));
+        for (const row of await visible.all()) {
+          const entry = await row.getAttribute('data-entry');
+          const trials = data.trials.filter(t => t.entry === entry &&
+            (gpuTasks.has(t.task) ? t.gpu_model === gpu : scope === 'all'));
+          assert(trials.some(t => t.gpu_model === gpu));
+          assert.equal(await row.locator('.score-value').innerText(), (sum(trials.map(t => t.score)) / trials.length).toFixed(1));
+          assert.equal(await row.locator('.cost-cell').innerText(), money(sum(trials.map(t => t.cost_usd))));
+        }
+      }
+    }
+    await page.locator('[data-scope="cpu"]').click();
+    assert.equal(await page.locator('#gpu-model').isVisible(), false);
+    assert.equal(await page.locator('tbody tr:visible').count(), data.entries.length);
+    assert.equal(new URL(page.url()).searchParams.has('gpu'), false);
+    await page.goto(`${origin}/leaderboard/?${new URLSearchParams({scope: 'gpu', gpu: h100, view: 'pareto'})}`);
+    assert.equal(await page.locator('#gpu-model').inputValue(), h100);
+    assert.equal(await page.locator('.pareto-point').count(), 2);
+    assert.match(await page.locator('#pareto-note').innerText(), /NVIDIA H100 80GB filter.*23 tasks/);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.locator('.pareto-legend-item').first().click();
+    assert.equal(await page.locator('#gpu-model').inputValue(), h100);
+    assert.deepEqual(await page.locator('tbody tr:visible .hardware').allTextContents(), Array(23).fill(h100));
+    const trialLink = new URL(await page.locator('tbody tr:visible .task-title').first().getAttribute('href'), origin);
+    assert.equal(new URLSearchParams(trialLink.searchParams.get('entryState')).get('gpu'), h100);
+    await noJS.goto(trialLink.href);
+    assert.match(await noJS.locator('.entry-subtitle').innerText(), /NVIDIA H100 80GB/);
+    await page.locator('#back-leaderboard').click();
+    assert.equal(await page.locator('#gpu-model').inputValue(), h100);
+    assert.equal(await page.locator('.pareto-point').count(), 2);
+
     await page.setViewportSize({width: 1440, height: 1000});
     for (const entry of data.entries) {
       const trials = data.trials.filter(t => t.entry === entry.id);
