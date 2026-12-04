@@ -55,8 +55,11 @@
   document.querySelector('.controls').hidden = false;
   let scope = ['all', 'cpu', 'gpu'].includes(params.get('scope')) ? params.get('scope') : 'all';
   const gpuSelect = document.getElementById('gpu-model');
-  const gpuLabels = new Map(Array.from(gpuSelect?.options ?? [], option => [option.value, option.label]));
-  if (gpuLabels.has(params.get('gpu'))) gpuSelect.value = params.get('gpu');
+  const gpuOptions = Array.from(gpuSelect?.options ?? []);
+  const gpuLabels = new Map(gpuOptions.map(option => [option.value, option.label]));
+  const requestedGpu = params.get('gpu');
+  const gpuOption = gpuOptions.find(option => requestedGpu === option.label);
+  if (gpuOption) gpuSelect.value = gpuOption.value;
   let view = params.get('view') === 'pareto' ? 'pareto' : 'table';
   const axis = document.getElementById('pareto-x');
   if (axis) axis.value = ['cost', 'tokens', 'time'].includes(params.get('x')) ? params.get('x') : 'cost';
@@ -72,7 +75,7 @@
     if (gpuSelect) gpuSelect.closest('label').hidden = scope === 'cpu';
     document.body.dataset.taskScope = scope;
     document.body.toggleAttribute('data-gpu-filter', Boolean(gpu));
-    if (gpu) params.set('gpu', gpu); else params.delete('gpu');
+    if (gpu) params.set('gpu', gpuLabel); else params.delete('gpu');
     params.set('scope', scope);
     if (scope === 'all') params.delete('scope');
     if (input.value.trim()) params.set('q', input.value.trim()); else params.delete('q');
@@ -131,7 +134,7 @@
         row.querySelector('.token-cell').title = e.tokens == null ? 'Usage unavailable' : `${e.tokens.toLocaleString('en-US')} tokens`;
         row.querySelector('.cost-cell').textContent = money(e.cost);
         const url = `/leaderboard/entries/${e.id}/` + (params.size ? `?${new URLSearchParams({
-          boardState: params.toString(), ...(scope !== 'all' ? {scope} : {}), ...(gpu ? {gpu} : {})
+          boardState: params.toString(), ...(scope !== 'all' ? {scope} : {}), ...(gpu ? {gpu: gpuLabel} : {})
         })}` : '');
         e.url = url;
         row.dataset.href = url;

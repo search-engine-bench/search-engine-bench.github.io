@@ -221,6 +221,7 @@ const compare = direction => (a, b) => a == null ? (b == null ? 0 : 1) :
     const gpuTasks = new Set(data.tasks.filter(task => task.hardware === 'gpu').map(task => task.name));
     for (const [gpu, entries] of [[h100, 2], [a100, 16]]) {
       await page.locator('#gpu-model').selectOption(gpu);
+      assert.equal(new URL(page.url()).searchParams.get('gpu'), gpu.replace('NVIDIA ', ''));
       for (const scope of ['all', 'gpu']) {
         await page.locator(`[data-scope="${scope}"]`).click();
         const visible = page.locator('tbody tr:visible');
@@ -244,16 +245,20 @@ const compare = direction => (a, b) => a == null ? (b == null ? 0 : 1) :
     assert.equal(await page.locator('thead .gpu-model-cell').isVisible(), false);
     assert.equal(await page.locator('tbody tr:visible').count(), data.entries.length);
     assert.equal(new URL(page.url()).searchParams.has('gpu'), false);
-    await page.goto(`${origin}/leaderboard/?${new URLSearchParams({scope: 'gpu', gpu: h100, view: 'pareto'})}`);
+    await page.goto(`${origin}/leaderboard/?${new URLSearchParams({scope: 'gpu', gpu: 'H100 80GB', view: 'pareto'})}`);
     assert.equal(await page.locator('#gpu-model').inputValue(), h100);
+    assert.equal(new URL(page.url()).searchParams.get('gpu'), 'H100 80GB');
     assert.equal(await page.locator('.pareto-point').count(), 2);
     assert.match(await page.locator('#pareto-note').innerText(), /\. H100 80GB filter.*23 tasks/);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.locator('.pareto-legend-item').first().click();
     assert.equal(await page.locator('#gpu-model').inputValue(), h100);
+    const entryState = new URL(page.url()).searchParams;
+    assert.equal(entryState.get('gpu'), 'H100 80GB');
+    assert.equal(new URLSearchParams(entryState.get('boardState')).get('gpu'), 'H100 80GB');
     assert.deepEqual(await page.locator('tbody tr:visible .hardware').allTextContents(), Array(23).fill('H100 80GB'));
     const trialLink = new URL(await page.locator('tbody tr:visible .task-title').first().getAttribute('href'), origin);
-    assert.equal(new URLSearchParams(trialLink.searchParams.get('entryState')).get('gpu'), h100);
+    assert.equal(new URLSearchParams(trialLink.searchParams.get('entryState')).get('gpu'), 'H100 80GB');
     await noJS.goto(trialLink.href);
     assert.match(await noJS.locator('.entry-subtitle').innerText(), /· H100 80GB$/);
     await page.locator('#back-leaderboard').click();
