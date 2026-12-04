@@ -55,8 +55,8 @@
   document.querySelector('.controls').hidden = false;
   let scope = ['all', 'cpu', 'gpu'].includes(params.get('scope')) ? params.get('scope') : 'all';
   const gpuSelect = document.getElementById('gpu-model');
-  if (gpuSelect && [...gpuSelect.options].some(option => option.value === params.get('gpu')))
-    gpuSelect.value = params.get('gpu');
+  const gpuLabels = new Map(Array.from(gpuSelect?.options ?? [], option => [option.value, option.label]));
+  if (gpuLabels.has(params.get('gpu'))) gpuSelect.value = params.get('gpu');
   let view = params.get('view') === 'pareto' ? 'pareto' : 'table';
   const axis = document.getElementById('pareto-x');
   if (axis) axis.value = ['cost', 'tokens', 'time'].includes(params.get('x')) ? params.get('x') : 'cost';
@@ -68,7 +68,9 @@
 
   function update() {
     const gpu = scope !== 'cpu' ? gpuSelect?.value || '' : '';
+    const gpuLabel = gpuLabels.get(gpu) || '';
     if (gpuSelect) gpuSelect.closest('label').hidden = scope === 'cpu';
+    document.body.dataset.taskScope = scope;
     document.body.toggleAttribute('data-gpu-filter', Boolean(gpu));
     if (gpu) params.set('gpu', gpu); else params.delete('gpu');
     params.set('scope', scope);
@@ -117,6 +119,11 @@
           `${e.name} ${e.model} ${e.agent} ${e.effort}`.toLowerCase().includes(query);
         row.hidden = !e.visible;
         row.querySelector('.rank').textContent = e.rank ?? '—';
+        const hardware = new Set(e.trials.filter(t => 'gpu_model' in t).map(t => {
+          const name = t.gpu_model || 'Unconfirmed';
+          return gpuLabels.get(name) || name;
+        }));
+        row.querySelector('.gpu-model-cell').textContent = [...hardware].sort().join(', ') || '—';
         row.querySelector('.score-value').textContent = e.score == null ? '—' : e.score.toFixed(1);
         row.querySelector('.score-track span').style.width = `${e.score || 0}%`;
         row.querySelector('.coverage').textContent = `${e.trials.length} / ${count}`;
@@ -133,9 +140,9 @@
       });
       if (view === 'pareto') {
         const deepseek = gpu ? ranked.find(e => e.model === deepseekModel)?.id : bestDeepSeek;
-        window.SearchSwePareto.render(entries.filter(e => e.model !== deepseekModel || e.id === deepseek), count, axis.value, gpu);
+        window.SearchSwePareto.render(entries.filter(e => e.model !== deepseekModel || e.id === deepseek), count, axis.value, gpuLabel);
       }
-      const caption = gpu ? `${gpu} · ${scope === 'all' ? 'CPU and matching GPU results' : 'Matching GPU results'} · ${count} tasks for full coverage`
+      const caption = gpu ? `${gpuLabel} · ${scope === 'all' ? 'CPU and matching GPU results' : 'Matching GPU results'} · ${count} tasks for full coverage`
         : `${scope === 'all' ? 'All' : scope.toUpperCase()} ${count} tasks · one selected evaluation per model, harness and task`;
       set('scope-caption', caption);
     } else {

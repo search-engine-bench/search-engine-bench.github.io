@@ -34,6 +34,9 @@ const compare = direction => (a, b) => a == null ? (b == null ? 0 : 1) :
     const axisCount = axis => totals('all').filter(e => plottedIds.has(e.id) && Number.isFinite(e[axis])).length;
     assert.equal(await page.locator('#view-table').getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('#panel-pareto').isVisible(), false);
+    assert.equal(await page.locator('thead .gpu-model-cell').innerText(), 'GPU model');
+    const gpuColumn = await page.locator('tbody .gpu-model-cell').allTextContents();
+    assert.deepEqual(gpuColumn.sort(), [...Array(16).fill('A100 40GB'), ...Array(2).fill('H100 80GB')]);
     assert.match(await page.locator('thead th').last().innerText(), /Cost/);
     assert.match(await page.locator('.cost-note:not(.model-substitution-note)').first().innerText(), /estimated.*official API rates/);
     assert.match(await page.locator('.cost-note:not(.model-substitution-note)').first().innerText(), /DeepSeek uses official off-peak rates for all requests/);
@@ -209,6 +212,12 @@ const compare = direction => (a, b) => a == null ? (b == null ? 0 : 1) :
 
     const noJS = await browser.newPage({javaScriptEnabled: false, viewport: {width: 1440, height: 1000}});
     const h100 = 'NVIDIA H100 80GB', a100 = 'NVIDIA A100 40GB';
+    assert.deepEqual(await page.locator('#gpu-model option').allTextContents(), ['All GPU models', 'A100 40GB', 'H100 80GB']);
+    const chevron = await page.locator('.gpu-label').evaluate(label => {
+      const arrow = getComputedStyle(label, '::after');
+      return {inset: arrow.insetInlineEnd, pointerEvents: arrow.pointerEvents};
+    });
+    assert.deepEqual(chevron, {inset: '13px', pointerEvents: 'none'});
     const gpuTasks = new Set(data.tasks.filter(task => task.hardware === 'gpu').map(task => task.name));
     for (const [gpu, entries] of [[h100, 2], [a100, 16]]) {
       await page.locator('#gpu-model').selectOption(gpu);
@@ -216,6 +225,8 @@ const compare = direction => (a, b) => a == null ? (b == null ? 0 : 1) :
         await page.locator(`[data-scope="${scope}"]`).click();
         const visible = page.locator('tbody tr:visible');
         assert.equal(await visible.count(), entries);
+        assert.deepEqual(await visible.locator('.gpu-model-cell').allTextContents(),
+          Array(entries).fill(gpu === h100 ? 'H100 80GB' : 'A100 40GB'));
         assert.deepEqual(await visible.locator('.coverage').allTextContents(),
           Array(entries).fill(scope === 'all' ? '47 / 47' : '23 / 23'));
         for (const row of await visible.all()) {
@@ -230,20 +241,21 @@ const compare = direction => (a, b) => a == null ? (b == null ? 0 : 1) :
     }
     await page.locator('[data-scope="cpu"]').click();
     assert.equal(await page.locator('#gpu-model').isVisible(), false);
+    assert.equal(await page.locator('thead .gpu-model-cell').isVisible(), false);
     assert.equal(await page.locator('tbody tr:visible').count(), data.entries.length);
     assert.equal(new URL(page.url()).searchParams.has('gpu'), false);
     await page.goto(`${origin}/leaderboard/?${new URLSearchParams({scope: 'gpu', gpu: h100, view: 'pareto'})}`);
     assert.equal(await page.locator('#gpu-model').inputValue(), h100);
     assert.equal(await page.locator('.pareto-point').count(), 2);
-    assert.match(await page.locator('#pareto-note').innerText(), /NVIDIA H100 80GB filter.*23 tasks/);
+    assert.match(await page.locator('#pareto-note').innerText(), /\. H100 80GB filter.*23 tasks/);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.locator('.pareto-legend-item').first().click();
     assert.equal(await page.locator('#gpu-model').inputValue(), h100);
-    assert.deepEqual(await page.locator('tbody tr:visible .hardware').allTextContents(), Array(23).fill(h100));
+    assert.deepEqual(await page.locator('tbody tr:visible .hardware').allTextContents(), Array(23).fill('H100 80GB'));
     const trialLink = new URL(await page.locator('tbody tr:visible .task-title').first().getAttribute('href'), origin);
     assert.equal(new URLSearchParams(trialLink.searchParams.get('entryState')).get('gpu'), h100);
     await noJS.goto(trialLink.href);
-    assert.match(await noJS.locator('.entry-subtitle').innerText(), /NVIDIA H100 80GB/);
+    assert.match(await noJS.locator('.entry-subtitle').innerText(), /· H100 80GB$/);
     await page.locator('#back-leaderboard').click();
     assert.equal(await page.locator('#gpu-model').inputValue(), h100);
     assert.equal(await page.locator('.pareto-point').count(), 2);
@@ -294,6 +306,7 @@ const compare = direction => (a, b) => a == null ? (b == null ? 0 : 1) :
     assert(!requests.some(url => url.includes('huggingface.co')));
     await noJS.goto(`${origin}/leaderboard/`);
     assert.deepEqual(await noJS.locator('tbody .cost-cell').allTextContents(), totals('all').sort((a, b) => b.score - a.score).map(e => money(e.cost)));
+    assert.deepEqual((await noJS.locator('tbody .gpu-model-cell').allTextContents()).sort(), gpuColumn);
     assert.equal(await noJS.locator('.leaderboard-tabs').isVisible(), false);
     await noJS.close();
     const scrollPage = await browser.newPage();
