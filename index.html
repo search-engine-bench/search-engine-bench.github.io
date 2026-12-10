@@ -69,17 +69,6 @@
           <h2>Introduction</h2>
           <p>Search is a core capability in AI agent applications, from retrieving evidence for research assistants to locating code for software agents and grounding enterprise assistants in internal knowledge. Yet building an effective search system—or improving an existing one—requires substantial engineering expertise: choices in query understanding, indexing, retrieval, and ranking must balance relevance with latency and resource use. As coding agents become part of everyday software development, a natural question arises: <strong>can they also engineer effective search systems?</strong></p>
           <p id="search-engine-bench" class="section-followup">We introduce <strong>Search-Engine Bench</strong>, a benchmark for evaluating coding agents on implementing and optimizing executable search systems. Its design centers on explicit task contracts, reproducible environments with fixed inputs, and task-specific resource budgets. Agents inspect their environment, write and test code, and iterate; a separate verifier evaluates the resulting system on held-out queries, checking functionality, retrieval quality, efficiency, and compliance with task rules. The benchmark measures working systems and the practical quality–efficiency trade-offs made during development.</p>
-          <div class="home-demo">
-            <div class="home-demo-heading">
-              <h3>Search-Engine Bench in Action</h3>
-              <a href="assets/demo/" target="_blank" rel="noreferrer">Open interactive demo <span aria-hidden="true">↗</span></a>
-            </div>
-            <p id="demo-description">This demo follows <a href="tasks/long-document-reranking/">long-document reranking</a> end to end—showing how a coding agent interprets the specification, experiments with solutions, and submits a working system for isolated verification and held-out evaluation.</p>
-            <video class="demo-video" controls playsinline preload="metadata" poster="assets/demo-poster.jpg" width="1920" height="1080" aria-describedby="demo-description">
-              <source src="assets/demo.mp4" type="video/mp4" />
-              Your browser does not support embedded video. <a href="assets/demo.mp4">Download the demo video</a> instead.
-            </video>
-          </div>
         </section>
 
         <section id="tasks" class="home-section">
