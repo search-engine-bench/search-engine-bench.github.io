@@ -2,7 +2,7 @@
 
 Search mathematical formulas with **two CPU threads**, **34 MiB for code and index**, and a **50 ms deadline per query**. Rank formula relevance from LaTeX alone while fitting the full serving filesystem into 40 MiB. Quality is mean nDCG over judged visual-formula groups, using each query’s median-time response across five runs; at least three attempts must succeed on time.
 
-* **Task name**: `search-swe/large-scale-formula-retrieval`
+* **Task name**: `search-engine-bench/large-scale-formula-retrieval`
 * **Domain**: `mathematical formula search`
 * **Primary focus**: `Formula relevance under tight index and latency limits`
 * **Primary metric**: `nDCG_prime`
@@ -15,7 +15,7 @@ Search mathematical formulas with **two CPU threads**, **34 MiB for code and ind
 
 Build: 3,600 seconds; service load: 120 seconds; public warmup: 30 seconds. At most two CPU execution threads. Prepared submission/models plus index: 34 MiB; the complete serving filesystem including caches and metadata: 40 MiB. Query deadline: 50 milliseconds. Development and the timed final build may use only documented OpenRouter/Jina APIs. Model weights, extra datasets and package downloads are prohibited. Loading, warmup and queries are offline.
 
-See the [Linux cgroup requirements](https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/runtime.md#linux-cgroups) for the resource evidence required on cgroup v1 and v2 hosts.
+See the [Linux cgroup requirements](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/runtime.md#linux-cgroups) for the resource evidence required on cgroup v1 and v2 hosts.
 
 ## Public input and output contract
 
@@ -37,7 +37,7 @@ The verifier scores the available submission even if the agent reached its deadl
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/large-scale-formula-retrieval/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/large-scale-formula-retrieval/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/large-scale-formula-retrieval/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/large-scale-formula-retrieval/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/large-scale-formula-retrieval/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/large-scale-formula-retrieval/task.toml)
 for the complete contract at the synchronized benchmark revision.

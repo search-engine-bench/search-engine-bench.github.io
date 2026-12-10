@@ -2,7 +2,7 @@
 
 Answer questions from long PDFs, charts and tables **without a GPU**, with **10,800 seconds per batch of up to 1,250 requests**. Use permitted APIs to reason across pages, handle numbers and recognize unanswerable questions. Quality averages three answer judgments with equal source weight; the reference maps to 20/100. Supporting pages are required output, but citation overlap is diagnostic.
 
-* **Task name**: `search-swe/visual-document-qa`
+* **Task name**: `search-engine-bench/visual-document-qa`
 * **Domain**: `visual document QA`
 * **Primary focus**: `Cross-page reasoning and answerability`
 * **Primary metric**: `Answer accuracy, equally weighted across sources`
@@ -20,7 +20,7 @@ Build: 14,400 seconds. Up to 2,500 requests in two calls of at most 1,250, each 
 Set `VERIFIER_OPENAI_API_KEY` to an OpenRouter key allowing
 `deepseek/deepseek-v4.1-flash` for trajectory auditing and `deepseek/deepseek-v4.1-flash-1017`
 for the fixed document-answer judge. Configure submission services separately
-using the [submission-key guide](https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/submission-models.md).
+using the [submission-key guide](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/submission-models.md).
 
 ## Public input and output contract
 
@@ -76,7 +76,7 @@ rather than establishing a low baseline or model score.
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/visual-document-qa/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/visual-document-qa/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/visual-document-qa/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/visual-document-qa/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/visual-document-qa/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/visual-document-qa/task.toml)
 for the complete contract at the synchronized benchmark revision.

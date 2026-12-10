@@ -2,7 +2,7 @@
 
 Speed up sparse retrieval over one million documents using **single-threaded Python on one CPU**, preserving **nDCG@10 ≥0.89 and Recall@100 ≥0.99**. Prune work without losing relevant results. After all five runs pass both quality gates, reward grows from zero at 4× reference speedup to full credit at 16×, using median complete search times.
 
-* **Task name**: `search-swe/sparse-retrieval-pruning`
+* **Task name**: `search-engine-bench/sparse-retrieval-pruning`
 * **Domain**: `learned sparse retrieval`
 * **Primary focus**: `sparse retrieval and postings pruning`
 * **Primary metric**: `Quality-gated linear speedup reward`
@@ -65,7 +65,7 @@ Candidate/reference build limits are 3,600/1,800 seconds, each search has 900 se
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/sparse-retrieval-pruning/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/sparse-retrieval-pruning/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/sparse-retrieval-pruning/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/sparse-retrieval-pruning/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/sparse-retrieval-pruning/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/sparse-retrieval-pruning/task.toml)
 for the complete contract at the synchronized benchmark revision.

@@ -6,12 +6,12 @@ static files. Task names match the benchmark repository and its
 Hugging Face dataset paths.
 
 The 47 task settings were synchronized on 2026-11-08 against benchmark commit
-[`ed7544f`](https://github.com/VectorSpaceLab/Search-SWE/commit/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda).
+[`ed7544f`](https://github.com/VectorSpaceLab/Search-Engine-Bench/commit/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda).
 Instruction, task-documentation and runtime links in the settings pin that revision.
 Reviewed again on 2026-11-13 against benchmark commit
-[`a09bca1`](https://github.com/VectorSpaceLab/Search-SWE/commit/a09bca19014e31426a3730680970b55714d922ff).
+[`a09bca1`](https://github.com/VectorSpaceLab/Search-Engine-Bench/commit/a09bca19014e31426a3730680970b55714d922ff).
 The task inventory was reviewed again on 2026-11-20 against benchmark commit
-[`bec6079`](https://github.com/VectorSpaceLab/Search-SWE/commit/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e).
+[`bec6079`](https://github.com/VectorSpaceLab/Search-Engine-Bench/commit/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e).
 The Query-side Encoder Alignment and Scientific-Paper QA pages use that commit
 for the updated verifier limits and judge behavior. Six task pages also link to
 the current Linux cgroup requirements.
@@ -27,7 +27,7 @@ updating task descriptions does not regrade historical runs or replace HF traces
    and `all` are reserved. Names must be unique.
 2. Add a Markdown setting with a level-one title matching the catalog title and
    `* **Task name**: ` followed by the canonical name in inline code, for example
-   `search-swe/reasoning-query-rewriting`. Copy the structure of an existing
+   `search-engine-bench/reasoning-query-rewriting`. Copy the structure of an existing
    setting and verify every fact against the task README, instruction and TOML.
 3. Add a catalog entry with `name`, `title`, `summary`, `tag`, `status`, and `hardware` (`cpu` or `gpu`). Set hardware from the benchmark
    task.toml: `environment.gpus > 0` means GPU.

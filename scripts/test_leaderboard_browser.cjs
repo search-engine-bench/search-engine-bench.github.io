@@ -9,7 +9,7 @@ const snapshot = JSON.parse(fs.readFileSync(path.join(root, 'leaderboard/results
 const read = name => {
   const file = /^https?:/.test(name)
     ? path.join(path.resolve(root, process.env.HF_PACKAGE || '.build/hf-trajectories-fable52'),
-      new URL(name).pathname.replace(/^\/datasets\/search-swe\/trajectories\/resolve\/[a-f0-9]{40}(?=\/)/, ''))
+      new URL(name).pathname.replace(/^\/datasets\/search-engine-bench\/trajectories\/resolve\/[a-f0-9]{40}(?=\/)/, ''))
     : path.join(root, name);
   return JSON.parse(fs.readFileSync(file));
 };

@@ -154,7 +154,7 @@ def main():
     action.add_argument('--upload', action='store_true', help='Upload to HF, verify, then update local website URLs')
     action.add_argument('--verify-revision', help='Verify an already uploaded full commit SHA, then update local website URLs')
     parser.add_argument('--workers', type=int, default=4)
-    parser.add_argument('--site-origin', default='https://search-swe.github.io')
+    parser.add_argument('--site-origin', default='https://search-engine-bench.github.io')
     args = parser.parse_args()
     if args.workers < 1:
         parser.error('--workers must be positive')
@@ -183,7 +183,7 @@ def main():
         # Publish the inventory last. Existing releases are never deleted.
         commit = retry_429(lambda: api.upload_file(path_or_fileobj=package / 'publication.json.gz',
                                  path_in_repo='publication.json.gz', repo_id=REPO_ID, repo_type='dataset',
-                                 commit_message=f'Complete Search-SWE release {manifest["snapshot_id"]}'), 'publication inventory commit')
+                                 commit_message=f'Complete Search-Engine Bench release {manifest["snapshot_id"]}'), 'publication inventory commit')
         revision = commit.oid
         print(f'Upload complete: {revision}. Verifying before changing website URLs…')
     verify_remote(api, package, manifest, revision, args.site_origin)

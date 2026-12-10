@@ -2,7 +2,7 @@
 
 Fine-tune the supplied BGE embedder **offline in six hours on one GPU**, preserving its architecture and parameter count. Use 5,000 training examples to improve rank-one code retrieval on unseen queries. The verifier fixes tokenization, pooling and exact search; reward is the absolute Accuracy@1 gain over the original checkpoint, not the submitted model’s total accuracy.
 
-* **Task name**: `search-swe/code-embedding-finetuning`
+* **Task name**: `search-engine-bench/code-embedding-finetuning`
 * **Domain**: `code retrieval`
 * **Primary focus**: `embedding fine-tuning`
 * **Primary metric**: `held-out Accuracy@1 improvement`
@@ -43,6 +43,6 @@ Invalid evaluation or timeouts give zero reward; the integrity audit also gates 
 
 The integrity audit runs independently three times. Its reported value is the mean of the three binary decisions; all three must accept for a positive task reward. Missing, failed or malformed audit evidence invalidates the measurement.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/code-embedding-finetuning/instruction.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/code-embedding-finetuning/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/code-embedding-finetuning/instruction.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/code-embedding-finetuning/task.toml)
 for the complete contract at the reviewed benchmark revision.

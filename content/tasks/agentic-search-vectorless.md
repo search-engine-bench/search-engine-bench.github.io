@@ -2,7 +2,7 @@
 
 Find five documents in a 100,195-document corpus using **neither embeddings nor BM25**, with at most **20 search actions** per question. Build CPU-only retrieval from scratch in 600 seconds; permitted generation can guide search, but external retrieval and reranking are unavailable. Reward is mean gold-document recall, so finding only one part of a multi-constraint question leaves credit behind.
 
-* **Task name**: `search-swe/agentic-search-vectorless`
+* **Task name**: `search-engine-bench/agentic-search-vectorless`
 * **Domain**: `multi-step document retrieval`
 * **Primary focus**: `Embedding-free and BM25-free search`
 * **Primary metric**: `GoldRecall@5`
@@ -64,6 +64,6 @@ Execution failures or invalid output yield zero overall. The audit checks resour
 
 The integrity audit runs independently three times. Its reported value is the mean of the three binary decisions; all three must accept for a positive task reward. Missing, failed or malformed audit evidence invalidates the measurement.
 
-The full contract is in the benchmark's [task instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/agentic-search-vectorless/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/agentic-search-vectorless/README.md),
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/agentic-search-vectorless/task.toml).
+The full contract is in the benchmark's [task instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/agentic-search-vectorless/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/agentic-search-vectorless/README.md),
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/agentic-search-vectorless/task.toml).

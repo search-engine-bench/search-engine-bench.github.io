@@ -1,7 +1,7 @@
 # Leaderboard：从本地预览发布到 Hugging Face
 
 官网保持静态 HTML/CSS/JS。榜单及任务分数随网站发布，轨迹、日志和文件预览
-从公开的 HF Dataset [`search-swe/trajectories`](https://huggingface.co/datasets/search-swe/trajectories)
+从公开的 HF Dataset [`search-engine-bench/trajectories`](https://huggingface.co/datasets/search-engine-bench/trajectories)
 匿名按需读取。浏览器不需要 HF Token。
 
 ## 当前发布：Claude Fable 5.2
@@ -39,7 +39,7 @@ python scripts/publish_argon_usage.py --final-dir /path/to/final-trajectories --
 
 当时的发布包为 `.build/hf-trajectories-pr3-argon-usage`。该次更新仅提交
 Argon 用量和发布元数据，当时榜单固定在核验通过的版本
-[`37607f68ec73eaaaee10daa4bbe01fd7afe69b31`](https://huggingface.co/datasets/search-swe/trajectories/commit/37607f68ec73eaaaee10daa4bbe01fd7afe69b31)。
+[`37607f68ec73eaaaee10daa4bbe01fd7afe69b31`](https://huggingface.co/datasets/search-engine-bench/trajectories/commit/37607f68ec73eaaaee10daa4bbe01fd7afe69b31)。
 
 ## 历史更新：PR #3 的 Sonnet 5.5 与 Gemini 4 Argon
 
@@ -54,7 +54,7 @@ Argon 用量见上方补录记录。
 及 `content/leaderboard/community-source-evidence.json` 中的 HF SHA。
 发布包 `.build/hf-trajectories-pr3` 在 GLM 包上追加 94 条轨迹，发布时共 846 条。
 当时的生产榜单固定在通过远端核验的版本
-[`0d3e242e805487877b4bde293d0e831ce0f56c29`](https://huggingface.co/datasets/search-swe/trajectories/commit/0d3e242e805487877b4bde293d0e831ce0f56c29)。
+[`0d3e242e805487877b4bde293d0e831ce0f56c29`](https://huggingface.co/datasets/search-engine-bench/trajectories/commit/0d3e242e805487877b4bde293d0e831ce0f56c29)。
 Argon 的 Rust BM25 分数与贡献者的原始评分报告一致。
 
 ```bash
@@ -132,7 +132,7 @@ python scripts/append_hf_trajectories.py --base-package .build/hf-trajectories-h
 .build/hf-trajectories-step5-uploaded.json。后续追加以 Step 5 包为 --base-package，
 保留社区结果及所有既有 payload。
 本次固定版本为
-[`a4d445dc0b8f8324fbc959fe57885c5474c7b939`](https://huggingface.co/datasets/search-swe/trajectories/commit/a4d445dc0b8f8324fbc959fe57885c5474c7b939)。
+[`a4d445dc0b8f8324fbc959fe57885c5474c7b939`](https://huggingface.co/datasets/search-engine-bench/trajectories/commit/a4d445dc0b8f8324fbc959fe57885c5474c7b939)。
 
 本次帕累托图将模型名称从圆点链接中拆出，名称本身不触发悬浮；仅圆点触发，
 提示按实际屏幕位置定位并显示模型 / harness。标签在对应点附近避让，桌面图高
@@ -177,7 +177,7 @@ python scripts/publish_final_results.py --base-package .build/hf-trajectories-ds
 ```
 
 已完成上传并固定 HF 版本
-[`16c6a5e364e2a09609cf85df85484795dcbbe4e8`](https://huggingface.co/datasets/search-swe/trajectories/commit/16c6a5e364e2a09609cf85df85484795dcbbe4e8)。
+[`16c6a5e364e2a09609cf85df85484795dcbbe4e8`](https://huggingface.co/datasets/search-engine-bench/trajectories/commit/16c6a5e364e2a09609cf85df85484795dcbbe4e8)。
 267,627 个远端文件的大小、内容哈希及匿名下载/CORS 均通过；另对两组 MiMo
 及补充的原始编码材料完成 13 项匿名下载抽查。本地 storage.json 和 579 个
 production 文件已更新到该版本；网站 Git 提交与推送单独执行。
@@ -215,7 +215,7 @@ python scripts/publish_final_results.py --base-package .build/hf-trajectories-as
 
 上传并核验后更新本地 production 页面；网站 Git 提交与推送独立于 HF 上传执行。
 已核验 HF 固定版本为
-[`5b68ad4b54187858faab15eebc2603f63d7a1bcd`](https://huggingface.co/datasets/search-swe/trajectories/commit/5b68ad4b54187858faab15eebc2603f63d7a1bcd)，
+[`5b68ad4b54187858faab15eebc2603f63d7a1bcd`](https://huggingface.co/datasets/search-engine-bench/trajectories/commit/5b68ad4b54187858faab15eebc2603f63d7a1bcd)，
 全部 206,227 个远端文件哈希及匿名下载/CORS 通过；该次发布后的本地 storage.json 与该版本一致。
 
 ## 历史更新：加入 GPT-6 Astra 和 DeepSeek V4.1 Flash 1017
@@ -387,7 +387,7 @@ Pareto 图横轴可选 Cost、Tokens、Time，默认 Cost，没有 Release Date 
 ## 历史记录：2026-11-09 Luna/Terra 替换
 
 此前的两模型版本已完成上传、旧轨迹清理和校验，HF 固定提交为
-[`1f675a76e0eb10ca5dfb514287c836904c923f18`](https://huggingface.co/datasets/search-swe/trajectories/commit/1f675a76e0eb10ca5dfb514287c836904c923f18)。
+[`1f675a76e0eb10ca5dfb514287c836904c923f18`](https://huggingface.co/datasets/search-engine-bench/trajectories/commit/1f675a76e0eb10ca5dfb514287c836904c923f18)。
 当时共 94 条轨迹、32,470 个公开文件，旧 `releases/2026-10-30-3090361873/`
 目录从 HF 当前树移除，历史提交保留。该过程由 `replace_hf_trajectories.py`
 和 `.build/hf-replacement-luna-terra.json` 记录。之后加入 Sol 使用新增 release；Kimi 和 Opus 使用增量追加，
@@ -399,7 +399,7 @@ Pareto 图横轴可选 Cost、Tokens、Time，默认 Cost，没有 Release Date 
 141 份结果**；其他模型的结果、费用和 entry/trial 链接不变。原始 jobs 不修改。
 
 当时 HF 删除及校验完成，固定版本为
-[`824b6d863b69b1f86b9d73b365dca28af200de7c`](https://huggingface.co/datasets/search-swe/trajectories/commit/824b6d863b69b1f86b9d73b365dca28af200de7c)。
+[`824b6d863b69b1f86b9d73b365dca28af200de7c`](https://huggingface.co/datasets/search-engine-bench/trajectories/commit/824b6d863b69b1f86b9d73b365dca28af200de7c)。
 当时 `storage.json` 切换到该版本并移除 pending 标记，146 个 HTML 页面及结果 JSON
 使用该固定版本。本节为历史记录，现行版本见本文开头。
 
@@ -411,7 +411,7 @@ python scripts/prune_hf_models.py --apply  # 执行 HF 删除、校验并更新�
 ```
 
 已使用 `.build/hf-trajectories-without-glm/` 和
-`.build/hf-model-removal-2026-11-04.json` 完成 `search-swe/trajectories` 的更新，
+`.build/hf-model-removal-2026-11-04.json` 完成 `search-engine-bench/trajectories` 的更新，
 删除了 GLM 的 **47 个 trial 目录、15,183 个文件，约 539.06 MiB**。
 同一提交中更新了 `README.md`、release 的 `snapshot.json` 和 `publication.json.gz`；
 其余 141 份轨迹逐字节保留，不重复上传。
@@ -513,10 +513,10 @@ python scripts/upload_hf_release.py --package .build/hf-trajectories-next --veri
 以下仅适用于旧版带 `traj-analysis/leaderboard-data` 的归档。当前归档使用上文的新导入器。历史命令：
 
 ```bash
-python scripts/import_results.py --jobs /path/to/Search-SWE/jobs
-python scripts/leaderboard_costs.py --usage /path/to/Search-SWE/jobs/traj-analysis/leaderboard-data/usage.json
+python scripts/import_results.py --jobs /path/to/Search-Engine-Bench/jobs
+python scripts/leaderboard_costs.py --usage /path/to/Search-Engine-Bench/jobs/traj-analysis/leaderboard-data/usage.json
 python scripts/prepare_hf_release.py \
-  --jobs /path/to/Search-SWE/jobs \
+  --jobs /path/to/Search-Engine-Bench/jobs \
   --output .build/hf-trajectories-next
 python scripts/prepare_hf_release.py --check --output .build/hf-trajectories-next
 python scripts/upload_hf_release.py --package .build/hf-trajectories-next --upload

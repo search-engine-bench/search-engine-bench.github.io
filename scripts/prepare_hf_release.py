@@ -74,14 +74,14 @@ license: cc-by-nc-sa-4.0
 language:
 - en
 tags:
-- search-swe
+- search-engine-bench
 - agent-trajectories
 - benchmark
 ---
 
-# Search-SWE trajectories
+# Search-Engine Bench trajectories
 
-Public evaluation evidence for [Search-SWE](https://search-swe.github.io/leaderboard/).
+Public evaluation evidence for [Search-Engine Bench](https://search-engine-bench.github.io/leaderboard/).
 This release contains {len(snapshot['trials'])} selected trials, {len(snapshot['tasks'])} tasks,
 and {len(snapshot['entries'])} model configurations. Observation date: {snapshot['observed_at'][:10]}.
 

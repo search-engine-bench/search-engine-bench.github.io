@@ -32,7 +32,7 @@ VERTEX_FILES = {
 }
 FORMULA_LOG_SHA = 'd7b51a3d3d1e1f06481abd1440092b40a2f71980b70f7e7258cfb16ade38ef90'
 COUNTERS = ('input_tokens', 'cache_read_tokens', 'output_tokens')
-SITE_ORIGIN = 'https://search-swe.github.io'
+SITE_ORIGIN = 'https://search-engine-bench.github.io'
 
 
 def timestamp(value):

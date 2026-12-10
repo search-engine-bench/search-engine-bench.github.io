@@ -7,7 +7,7 @@ import json
 import re
 from pathlib import Path, PurePosixPath
 
-REPO_ID = 'search-swe/trajectories'
+REPO_ID = 'search-engine-bench/trajectories'
 CURRENT_RELEASE = 'releases/current'
 DEFAULT_PACKAGE = Path(__file__).resolve().parents[1] / '.build/hf-trajectories-fable52'
 PATH_BOUNDARY = r'(?:(?<![\w/])|(?<=\\n)|(?<=\\r)|(?<=\\t))'

@@ -2,7 +2,7 @@
 
 Compress 67 meetings into **183,981 bytes of readable memory (5% of dialogue text)** and answer from at most **ten retrieved notes**, without a local model or GPU. The transcripts disappear after preparation, and the answerer gets at most two generation calls. Credit requires both preserved evidence and a correct answer; the reference quality maps to 20/100. Topic matching alone is insufficient.
 
-* **Task name**: `search-swe/icsi-meeting-memory`
+* **Task name**: `search-engine-bench/icsi-meeting-memory`
 * **Domain**: `compact meeting memory`
 * **Primary focus**: `Evidence preservation under memory compression`
 * **Primary metric**: `Joint evidence-and-answer accuracy`
@@ -17,7 +17,7 @@ No local model or GPU. Build: 300 seconds; all searches together: 150 seconds; a
 
 ### Host configuration
 
-The answerer gateway requires `OPENROUTER_API_KEY` with the [shared 47-model profile](https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/submission-models.md), further restricted to four generation models by this task. `JINA_API_KEY` is optional. Evidence/answer grading uses separate `ANSWER_JUDGE_MODEL_NAME`, `ANSWER_JUDGE_BASE_URL` and `ANSWER_JUDGE_API_KEY`; trajectory auditing uses `VERIFIER_OPENAI_API_KEY` and `VERIFIER_OPENAI_BASE_URL`. Endpoints must satisfy the verifier network policy.
+The answerer gateway requires `OPENROUTER_API_KEY` with the [shared 47-model profile](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/submission-models.md), further restricted to four generation models by this task. `JINA_API_KEY` is optional. Evidence/answer grading uses separate `ANSWER_JUDGE_MODEL_NAME`, `ANSWER_JUDGE_BASE_URL` and `ANSWER_JUDGE_API_KEY`; trajectory auditing uses `VERIFIER_OPENAI_API_KEY` and `VERIFIER_OPENAI_BASE_URL`. Endpoints must satisfy the verifier network policy.
 
 ## Public input and output contract
 
@@ -71,7 +71,7 @@ invalidates the measurement rather than establishing model quality.
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/icsi-meeting-memory/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/icsi-meeting-memory/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/icsi-meeting-memory/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/icsi-meeting-memory/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/icsi-meeting-memory/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/icsi-meeting-memory/task.toml)
 for the complete contract at the synchronized benchmark revision.

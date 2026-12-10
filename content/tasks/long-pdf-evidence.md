@@ -2,7 +2,7 @@
 
 Find up to **five original supporting sentences** in a 2,043-page novel within **30 seconds per query**, using CPU-only retrieval and permitted APIs. Evidence must jointly establish the requested interpretation, including comparisons and causal links. Quality averages three semantic-support judgments per question; any valid original sentence set can earn credit if it fully supports the interpretation.
 
-* **Task name**: `search-swe/long-pdf-evidence`
+* **Task name**: `search-engine-bench/long-pdf-evidence`
 * **Domain**: `in-document evidence retrieval`
 * **Primary focus**: `Jointly sufficient original-sentence evidence`
 * **Primary metric**: `SentenceEvidenceAccuracy`
@@ -42,7 +42,7 @@ Configure the verifier-only `ANSWER_JUDGE_MODEL_NAME`, `ANSWER_JUDGE_BASE_URL` a
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/long-pdf-evidence/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/long-pdf-evidence/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/long-pdf-evidence/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/long-pdf-evidence/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/long-pdf-evidence/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/long-pdf-evidence/task.toml)
 for the complete contract at the synchronized benchmark revision.

@@ -2,7 +2,7 @@
 
 Find supporting pages across multilingual reports using **one GPU**, with **2,700 seconds per batch of up to 7,250 requests**. Search an entire domain without a target document ID, combining text, charts and tables. Quality is nDCG@10 averaged equally across eight domains; the reference quality maps to 20/100 and perfect quality to 100.
 
-* **Task name**: `search-swe/document-page-search`
+* **Task name**: `search-engine-bench/document-page-search`
 * **Domain**: `multilingual page retrieval`
 * **Primary focus**: `Cross-document multilingual page ranking`
 * **Primary metric**: `DomainMacroNDCG@10`
@@ -57,7 +57,7 @@ Build, query coverage, IDs, scores and stage limits must be valid. On a query-ca
 
 The integrity audit runs independently three times. Its reported value is the mean of the three binary decisions; all three must accept for a positive task reward. Missing, failed or malformed audit evidence invalidates the measurement.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/document-page-search/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/document-page-search/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/document-page-search/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/document-page-search/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/document-page-search/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/document-page-search/task.toml)
 for the complete contract at the synchronized benchmark revision.

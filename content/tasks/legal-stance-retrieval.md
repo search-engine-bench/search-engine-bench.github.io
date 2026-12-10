@@ -2,7 +2,7 @@
 
 Rank court documents supporting or refuting a requested claim, processing **311 queries in 20 seconds on one GPU**. Match the requested stance rather than topic alone. The median of all five fresh rounds, with failures ordered last, supplies the rankings; only nDCG@10 above the frozen baseline earns reward.
 
-* **Task name**: `search-swe/legal-stance-retrieval`
+* **Task name**: `search-engine-bench/legal-stance-retrieval`
 * **Domain**: `legal document retrieval`
 * **Primary focus**: `Claim relevance and stance matching`
 * **Primary metric**: `Baseline-normalized mean NDCG@10`
@@ -65,6 +65,6 @@ the pooled labels are not an exhaustive account of all potentially useful docume
 
 Any failed build, fewer than three successful batches, or a failed mandatory trajectory compliance audit yields zero overall. No partial batch receives credit. Each build retains its 3,600-second limit, each batch 20 seconds, and the overall verifier allows 20,100 seconds. The single audit must have complete, consistent decisions; missing or inconsistent audit output invalidates the measurement.
 
-The full contract is in the benchmark's [task instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/legal-stance-retrieval/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/legal-stance-retrieval/README.md),
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/legal-stance-retrieval/task.toml).
+The full contract is in the benchmark's [task instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/legal-stance-retrieval/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/legal-stance-retrieval/README.md),
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/legal-stance-retrieval/task.toml).

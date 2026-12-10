@@ -2,7 +2,7 @@
 
 Answer questions over **300 research-paper PDFs** on **16 CPUs and 16 GiB RAM**, with **900 seconds per question** and permitted APIs. Retrieve the correct supporting paper and produce a semantically correct answer; either alone is insufficient. Each fixed answer receives three judgments, averaged across ten questions, but a mismatched evidence document earns zero.
 
-* **Task name**: `search-swe/scientific-paper-qa`
+* **Task name**: `search-engine-bench/scientific-paper-qa`
 * **Domain**: `scientific question answering`
 * **Primary focus**: `evidence-grounded RAG over PDFs`
 * **Primary metric**: `LLMJudgeAccuracy`
@@ -44,7 +44,7 @@ score = 100 * reward
 
 Each judgment allows up to three 120-second attempts and starts with a 512-token output limit. An incomplete reply cut off at the limit gets four times the output budget on the next attempt, up to 8,192 tokens. If a required decision remains missing, the measurement is invalid. A separate trajectory audit checks task and resource compliance. A completed rejection sets the reward to zero.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/scientific-paper-qa/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/scientific-paper-qa/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/scientific-paper-qa/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/scientific-paper-qa/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/scientific-paper-qa/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/scientific-paper-qa/task.toml)
 for the complete contract at the reviewed benchmark revision.

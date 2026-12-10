@@ -175,13 +175,13 @@ class PackageTests(unittest.TestCase):
                 def __exit__(self, *args): pass
                 def read(self): return self.path.read_bytes()
             with patch('upload_hf_release.urlopen', Response):
-                verify_remote(api, root, manifest, 'a' * 40, 'https://search-swe.github.io')
+                verify_remote(api, root, manifest, 'a' * 40, 'https://search-engine-bench.github.io')
                 Response.headers = {}
                 with self.assertRaisesRegex(ValueError, 'CORS'):
-                    verify_remote(api, root, manifest, 'a' * 40, 'https://search-swe.github.io')
+                    verify_remote(api, root, manifest, 'a' * 40, 'https://search-engine-bench.github.io')
                 remote[0].blob_id = 'wrong'
                 with self.assertRaisesRegex(ValueError, 'hash mismatch'):
-                    verify_remote(api, root, manifest, 'a' * 40, 'https://search-swe.github.io')
+                    verify_remote(api, root, manifest, 'a' * 40, 'https://search-engine-bench.github.io')
 
 
 if __name__ == '__main__':

@@ -2,7 +2,7 @@
 
 Maintain vector indexes through insertions and queries up to **K=1,000**, using **one query CPU** and at most **10% of exact-scan time**. Keep recall near perfect as each collection grows from 105,000 to 115,000 vectors, without rebuilding after every insertion batch. Reward measures logarithmic reduction in missed neighbors versus a frozen reference; speed is a gate, not a bonus.
 
-* **Task name**: `search-swe/incremental-vector-search`
+* **Task name**: `search-engine-bench/incremental-vector-search`
 * **Domain**: `incremental vector indexes`
 * **Primary focus**: `High-recall search with incremental insertions`
 * **Primary metric**: `Time-gated logarithmic missed-neighbor reduction over public reference`
@@ -31,7 +31,7 @@ Each requested neighbor has equal weight: 25,000,000 neighbor positions per coll
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/incremental-vector-search/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/incremental-vector-search/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/incremental-vector-search/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/incremental-vector-search/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/incremental-vector-search/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/incremental-vector-search/task.toml)
 for the complete contract at the synchronized benchmark revision.

@@ -2,7 +2,7 @@
 
 Find up to **five supporting sentences** in a 2,043-page novel, using **no embeddings**, a CPU-only index and **900 seconds per query**. The source PDF and sentence inventory become inaccessible after build. Recover evidence that jointly supports an interpretation, not just a related scene. Quality averages three independent semantic-support judgments per question; the full query phase also has a shared 1,800-second limit.
 
-* **Task name**: `search-swe/long-pdf-evidence-vectorless`
+* **Task name**: `search-engine-bench/long-pdf-evidence-vectorless`
 * **Domain**: `in-document evidence retrieval`
 * **Primary focus**: `Index-only sentence evidence without embeddings`
 * **Primary metric**: `SentenceEvidenceAccuracy`
@@ -69,6 +69,6 @@ fail closed with zero reward; they are reported separately from retrieval errors
 Configure the verifier-only `ANSWER_JUDGE_MODEL_NAME`, `ANSWER_JUDGE_BASE_URL` and `ANSWER_JUDGE_API_KEY`; the endpoint must satisfy the task’s verifier network policy. The evidence judge uses high reasoning effort and temperature zero, within a 5,400-second budget. Its credentials and model permission are not granted to submission code. A separate 3,600-second
 trajectory audit must return a valid binary pass to preserve the 0–1 accuracy reward.
 
-The full contract is in the benchmark's [task instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/long-pdf-evidence-vectorless/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/long-pdf-evidence-vectorless/README.md),
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/long-pdf-evidence-vectorless/task.toml).
+The full contract is in the benchmark's [task instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/long-pdf-evidence-vectorless/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/long-pdf-evidence-vectorless/README.md),
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/long-pdf-evidence-vectorless/task.toml).

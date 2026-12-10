@@ -55,7 +55,7 @@ class TaskPages(unittest.TestCase):
         self.tasks.append(task)
         self.write_catalog()
         (self.root / f"content/tasks/{name}.md").write_text(
-            f'# {task["title"]}\n\n* **Task name**: `search-swe/{name}`\n\n## Goal\n\nRetrieve evidence.\n')
+            f'# {task["title"]}\n\n* **Task name**: `search-engine-bench/{name}`\n\n## Goal\n\nRetrieve evidence.\n')
         self.run_builder("--check", success=False)
         self.run_builder()
         self.run_builder("--check")
@@ -139,7 +139,7 @@ class TaskPages(unittest.TestCase):
         source = self.root / "content/tasks" / (task["name"] + ".md")
         original = source.read_text()
         for text in (original.replace("# " + task["title"], "# Wrong title"),
-                     original.replace("search-swe/" + task["name"], "search-swe/wrong-name"),
+                     original.replace("search-engine-bench/" + task["name"], "search-engine-bench/wrong-name"),
                      original.replace("## ", "* **Task type**: `create`\n\n## ", 1)):
             source.write_text(text)
             self.run_builder(success=False)

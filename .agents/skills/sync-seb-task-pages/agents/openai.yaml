@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sync Search-Engine Bench Task Pages"
+  short_description: "Sync homepage task pages from benchmark contributions"
+  default_prompt: "Use $sync-seb-task-pages to compare this homepage with the specified Search-Engine Bench checkout, add missing task pages, regenerate the site, and verify the result."

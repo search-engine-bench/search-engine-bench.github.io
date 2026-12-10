@@ -210,7 +210,7 @@ def main():
             raise ValueError('Homepage snapshot changed during preparation')
         push(directory, revision)  # Ordinary fast-forward; concurrent updates reject the push.
     if args.apply:
-        verify_remote(api, package, manifest, revision, 'https://search-swe.github.io')
+        verify_remote(api, package, manifest, revision, 'https://search-engine-bench.github.io')
         if check_site_snapshot(package, manifest) != source_sha:
             raise ValueError('Homepage changed during remote verification')
         activate(package, manifest, revision, source_sha)

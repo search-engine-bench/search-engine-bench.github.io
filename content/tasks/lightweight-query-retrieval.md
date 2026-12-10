@@ -2,7 +2,7 @@
 
 Retrieve for **1,271 queries in under 0.8 seconds median batch time** on one GPU, while retaining **macro nDCG@10 of at least 0.45**. Build once and serve five fresh runs with the supplied local model. Every run must pass the quality gate; reward then increases linearly as median batch time approaches zero. Build, loading and warmup are outside this timer.
 
-* **Task name**: `search-swe/lightweight-query-retrieval`
+* **Task name**: `search-engine-bench/lightweight-query-retrieval`
 * **Domain**: `latency-constrained retrieval`
 * **Primary focus**: `Batch latency reduction after a quality gate`
 * **Primary metric**: `Retrieval runtime after a macro nDCG@10 quality gate`
@@ -33,7 +33,7 @@ Every run must reach collection-macro linear-gain nDCG@10 >=0.45. Let T be media
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/lightweight-query-retrieval/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/lightweight-query-retrieval/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/lightweight-query-retrieval/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/lightweight-query-retrieval/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/lightweight-query-retrieval/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/lightweight-query-retrieval/task.toml)
 for the complete contract at the synchronized benchmark revision.

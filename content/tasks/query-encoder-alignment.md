@@ -2,7 +2,7 @@
 
 Align a **0.6B query encoder** to fixed document vectors on one GPU, using at most **60% of the measured 4B reference runtime**. Improve top-one accuracy above a separately measured 0.6B ridge baseline without changing the document space. Reward normalizes that accuracy gain; runtime is a gate, measured over five fresh processes, whose candidate outputs must match exactly.
 
-* **Task name**: `search-swe/query-encoder-alignment`
+* **Task name**: `search-engine-bench/query-encoder-alignment`
 * **Domain**: `query encoder optimization`
 * **Primary focus**: `Query adaptation to a frozen document space`
 * **Primary metric**: `Accuracy@1 error reduction above frozen 0.6B ridge, after runtime gate`
@@ -41,7 +41,7 @@ Timing includes startup, imports, loading, encoding, retrieval, filtering, outpu
 
 Candidate format or vector-integrity violations, candidate invocation timeouts, and a completed integrity rejection earn zero. Reference failure, A0=1, and integrity-audit timeouts or service failures invalidate the measurement.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/query-encoder-alignment/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/query-encoder-alignment/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/query-encoder-alignment/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/query-encoder-alignment/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/query-encoder-alignment/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/query-encoder-alignment/task.toml)
 for the complete contract at the synchronized benchmark revision.

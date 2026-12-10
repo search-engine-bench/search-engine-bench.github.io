@@ -2,7 +2,7 @@
 
 Implement a Rust BM25 engine over **8.84 million passages** using **4 CPUs, 16 GiB RAM and 64 GiB storage**, without an existing search engine. First match the pinned Pyserini quality floor, then improve the geometric balance of ranking quality, median query time and index size. Reference-equivalent performance earns 0.5 reward; falling below the quality floor earns zero.
 
-* **Task name**: `search-swe/rust-bm25-search`
+* **Task name**: `search-engine-bench/rust-bm25-search`
 * **Domain**: `lexical passage retrieval`
 * **Primary focus**: `Rust indexing and BM25 search efficiency`
 * **Primary metric**: `Quality-gated quality/time/index-size reward`
@@ -71,5 +71,5 @@ reward = U / (1 + U)
 
 Quality, time and disk have equal weights. Invalid, timed-out, over-budget or below-floor submissions receive zero; reference/environment failures invalidate the measurement. Startup latency, latency percentiles, QPS, build time and process RSS are diagnostics, not extra reward terms. OS file caches are retained.
 
-The full contract is in the benchmark's [task instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/rust-bm25-search/instruction.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/rust-bm25-search/task.toml).
+The full contract is in the benchmark's [task instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/rust-bm25-search/instruction.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/rust-bm25-search/task.toml).

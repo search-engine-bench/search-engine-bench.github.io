@@ -2,7 +2,7 @@
 
 Search 1.5 million vectors with **one query CPU**, **512 MiB RAM** and a **64 MiB index workspace**, including runtime caches. First reach at least 95% top-three hit rate under the 0.5-second query deadline, then reduce P95 latency toward 30 ms. Reward combines accuracy and latency; compression and startup costs must both fit the limits.
 
-* **Task name**: `search-swe/memory-constrained-dense-retrieval`
+* **Task name**: `search-engine-bench/memory-constrained-dense-retrieval`
 * **Domain**: `compact vector retrieval`
 * **Primary focus**: `Compression and low-latency CPU retrieval`
 * **Primary metric**: `Accuracy@3 × P95-latency factor, after a 95% accuracy gate`
@@ -15,7 +15,7 @@ Search 1.5 million vectors with **one query CPU**, **512 MiB RAM** and a **64 Mi
 
 Offline; 16 CPUs for construction, one logical CPU shared by every online process. Build: 150 seconds; each invocation: 0.5 seconds including cold service startup and protected output capture. The 512 MiB cgroup includes descendants, runtime overhead and file cache. The `/task/index` 64 MiB tmpfs also consumes this memory.
 
-See the [Linux cgroup requirements](https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/runtime.md#linux-cgroups) for the resource evidence required on cgroup v1 and v2 hosts.
+See the [Linux cgroup requirements](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/runtime.md#linux-cgroups) for the resource evidence required on cgroup v1 and v2 hosts.
 
 ## Public input and output contract
 
@@ -37,7 +37,7 @@ L95 is the 19th sorted end-to-end duration. Failed launches/timeouts contribute 
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/memory-constrained-dense-retrieval/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/memory-constrained-dense-retrieval/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/memory-constrained-dense-retrieval/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/memory-constrained-dense-retrieval/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/memory-constrained-dense-retrieval/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/bec6079118beb85e1b46ad6d9de6b96e6b22ea4e/tasks/memory-constrained-dense-retrieval/task.toml)
 for the complete contract at the synchronized benchmark revision.

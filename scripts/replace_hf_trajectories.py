@@ -176,7 +176,7 @@ def main():
     parser.add_argument('--package', type=Path, default=DEFAULT_PACKAGE)
     parser.add_argument('--plan', type=Path, default=DEFAULT_PLAN)
     parser.add_argument('--workers', type=int, default=4)
-    parser.add_argument('--site-origin', default='https://search-swe.github.io')
+    parser.add_argument('--site-origin', default='https://search-engine-bench.github.io')
     args = parser.parse_args()
     if args.workers < 1:
         parser.error('--workers must be positive')

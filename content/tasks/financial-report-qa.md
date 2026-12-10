@@ -2,7 +2,7 @@
 
 Find evidence across 885 financial reports on **8 CPUs**, returning at most **five spans of 512 characters each** per question. No target report is given. Returned text must fully cover required facts, including table context; partial overlap does not count. Mean evidence recall determines quality, with the reference mapped to 20/100. Generating a financial answer is not required.
 
-* **Task name**: `search-swe/financial-report-qa`
+* **Task name**: `search-engine-bench/financial-report-qa`
 * **Domain**: `financial evidence retrieval`
 * **Primary focus**: `Complete evidence coverage with short text spans`
 * **Primary metric**: `EvidenceRecall@5`
@@ -71,7 +71,7 @@ invalidates that call.
 
 The integrity audit runs independently three times. Its reported value is the mean of the three binary decisions; all three must accept for a positive task reward. Missing, failed or malformed audit evidence invalidates the measurement.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/financial-report-qa/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/financial-report-qa/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/financial-report-qa/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/financial-report-qa/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/financial-report-qa/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/financial-report-qa/task.toml)
 for the complete contract at the synchronized benchmark revision.

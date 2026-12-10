@@ -2,7 +2,7 @@
 
 Improve cross-language retrieval using only a frozen transform of existing vectors, with **16 GiB RAM**, one GPU and **0.5-second median queries**. Apply the same language-aware function to documents and queries while preserving 1,024 dimensions. Reward is macro nDCG@20 improvement above the frozen baseline; perfect quality is required for full credit, and all learning must finish before verification.
 
-* **Task name**: `search-swe/multilingual-vector-postprocessing`
+* **Task name**: `search-engine-bench/multilingual-vector-postprocessing`
 * **Domain**: `multilingual vector transforms`
 * **Primary focus**: `Shared language-aware vector transformation`
 * **Primary metric**: `Baseline-normalized macro nDCG@20`
@@ -31,7 +31,7 @@ Evaluate 7,170 Belebele and 5,832 XQuAD held-out queries. Binary nDCG@20 average
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/multilingual-vector-postprocessing/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/multilingual-vector-postprocessing/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/multilingual-vector-postprocessing/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/multilingual-vector-postprocessing/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/multilingual-vector-postprocessing/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/multilingual-vector-postprocessing/task.toml)
 for the complete contract at the synchronized benchmark revision.

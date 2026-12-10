@@ -2,7 +2,7 @@
 
 Answer questions from conversation history using **at most 350 retrieved records**, CPU-only retrieval and **600 seconds per answer**. Respect each person’s session cutoff, retain relevant facts and forget superseded ones; the answerer sees only retrieved text. Quality penalizes failures to forget as well as missing memories, with the reference quality mapped to 20/100.
 
-* **Task name**: `search-swe/evolving-personal-memory`
+* **Task name**: `search-engine-bench/evolving-personal-memory`
 * **Domain**: `conversation memory`
 * **Primary focus**: `Time-aware recall and forgetting`
 * **Primary metric**: `Memory accuracy penalized for forgetting failures (FAMA)`
@@ -20,7 +20,7 @@ Build and each search call: 1,800 seconds; up to 300 questions per search call. 
 Set `VERIFIER_OPENAI_API_KEY` to an OpenRouter key allowing the fixed judge models
 `deepseek/deepseek-v4.1-flash`, `qwen/qwen3.6-35b-a3b` and `qwen/qwen3.5-9b`.
 This key serves trajectory auditing and answer judging. Configure submission
-services separately using the [submission-key guide](https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/submission-models.md).
+services separately using the [submission-key guide](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/submission-models.md).
 
 ## Public input and output contract
 
@@ -73,7 +73,7 @@ measurement and must not be interpreted as model quality.
 
 The integrity audit runs independently three times. Its reported value is the mean of the three binary decisions; all three must accept for a positive task reward. Missing, failed or malformed audit evidence invalidates the measurement.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/evolving-personal-memory/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/evolving-personal-memory/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/evolving-personal-memory/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/evolving-personal-memory/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/evolving-personal-memory/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/evolving-personal-memory/task.toml)
 for the complete contract at the synchronized benchmark revision.

@@ -2,7 +2,7 @@
 
 Find 10,000 high-scoring feasible compounds in a **12.4-million-combination library**, within a **two-second median response time on one GPU**. Property constraints and docking targets change by request; true final docking scores are hidden. Reward is recall of the truly best feasible compounds, averaged equally across targets. Infeasible results waste return slots.
 
-* **Task name**: `search-swe/constrained-molecular-search`
+* **Task name**: `search-engine-bench/constrained-molecular-search`
 * **Domain**: `molecular retrieval`
 * **Primary focus**: `Feasible compound retrieval across changing constraints`
 * **Primary metric**: `Mean Recall@10000, equally weighted across targets`
@@ -15,7 +15,7 @@ Find 10,000 high-scoring feasible compounds in a **12.4-million-combination libr
 
 Offline, one GPU. Preparation/loading and recovery share 3,600 seconds; every query must meet a two-second median complete-response time across five measurements, with a three-second execution cap per measurement, including GPU synchronization. Training is optional during development and forbidden in verification.
 
-See the [Linux cgroup requirements](https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/runtime.md#linux-cgroups) for the resource evidence required on cgroup v1 and v2 hosts.
+See the [Linux cgroup requirements](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/runtime.md#linux-cgroups) for the resource evidence required on cgroup v1 and v2 hosts.
 
 ## Public input and output contract
 
@@ -35,7 +35,7 @@ Reference sets are the truly feasible top 10,000 by docking score from the whole
 
 The integrity audit runs independently three times. Its reported value is the mean of the three binary decisions; all three must accept for a positive task reward. Missing, failed or malformed audit evidence invalidates the measurement.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/constrained-molecular-search/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/constrained-molecular-search/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/constrained-molecular-search/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/constrained-molecular-search/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/constrained-molecular-search/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/constrained-molecular-search/task.toml)
 for the complete contract at the synchronized benchmark revision.

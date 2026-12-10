@@ -15,7 +15,7 @@ def compare(repo_root: Path, site_root: Path) -> dict:
     for manifest in manifests:
         name = manifest.parent.name
         task = tomllib.loads(manifest.read_text(encoding="utf-8"))
-        if task.get("task", {}).get("name") != f"search-swe/{name}":
+        if task.get("task", {}).get("name") != f"search-engine-bench/{name}":
             raise ValueError(f"{manifest}: task.name does not match its directory")
         upstream.add(name)
 

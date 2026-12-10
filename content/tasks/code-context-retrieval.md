@@ -2,7 +2,7 @@
 
 Find an issue’s source-code context in **180 seconds on CPUs**, returning at most **five regions and 500 lines** from its repository snapshot. The test repositories differ from the public examples, and external issue or patch lookup is forbidden. Mean physical-line F1 rewards recovering the needed context while penalizing overly broad regions; no patch is required.
 
-* **Task name**: `search-swe/code-context-retrieval`
+* **Task name**: `search-engine-bench/code-context-retrieval`
 * **Domain**: `repository source retrieval`
 * **Primary focus**: `Issue-to-code context localization`
 * **Primary metric**: `Mean physical-line F1`
@@ -61,6 +61,6 @@ or a subjective relevance judge.
 Missing, malformed, failed or timed-out query results contribute zero for that
 query. Build or integrity failures prevent the submission from scoring.
 
-The full contract is in the benchmark's [task instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/code-context-retrieval/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/code-context-retrieval/README.md),
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/code-context-retrieval/task.toml).
+The full contract is in the benchmark's [task instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/code-context-retrieval/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/code-context-retrieval/README.md),
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/code-context-retrieval/task.toml).

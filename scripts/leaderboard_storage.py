@@ -21,7 +21,7 @@ def resolve_snapshot(snapshot, storage=None, production=False, source_sha256=Non
         raise ValueError('Storage configuration and local result snapshot do not match')
     if provider == 'huggingface':
         if storage.get('repo_id') != REPO_ID or not re.fullmatch(r'[0-9a-f]{40}', storage.get('revision', '')):
-            raise ValueError('Hugging Face data must use search-swe/trajectories and a full immutable commit SHA')
+            raise ValueError('Hugging Face data must use search-engine-bench/trajectories and a full immutable commit SHA')
         if storage.get('site_snapshot_sha256') != source_sha256:
             raise ValueError('Local snapshot changed after upload verification; prepare and verify a matching release')
         if not re.fullmatch(r'releases/[A-Za-z0-9._-]+', storage.get('release_path', '')):

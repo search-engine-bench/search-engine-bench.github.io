@@ -90,14 +90,14 @@ def page(title, body, kind, data, snapshot):
     return f'''<!doctype html>
 {MARKER}
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)} — Search-SWE</title><meta name="description" content="Search-SWE evaluation results and real coding agent trajectories.">
+<title>{esc(title)} — Search-Engine Bench</title><meta name="description" content="Search-Engine Bench evaluation results and real coding agent trajectories.">
 <link rel="icon" href="/assets/logo.png"><link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/home-sections.css?v=8"><link rel="stylesheet" href="/leaderboard.css?v=28">
 {'<script src="/leaderboard-pareto.js?v=10" defer></script>' if kind == 'leaderboard' else ''}<script src="/leaderboard.js?v=12" defer></script>{'<script src="/trajectory-viewer.js?v=10" defer></script><script src="/trial-files.js?v=4" defer></script>' if kind == 'trial' else ''}</head>
 <body id="top" data-page="{kind}"><a class="skip-link" href="#main-content">Skip to content</a>
-<header class="home-header"><div class="home-header-inner"><a class="home-brand" href="/"><img src="/assets/logo.png" width="32" height="32" alt=""><span>Search-SWE</span></a>
-<nav class="home-nav" aria-label="Main navigation"><a href="/">Overview</a><a href="/evaluation/">Run</a><a href="/leaderboard/" aria-current="page">Leaderboard</a><a href="/tasks/">Tasks</a><a href="https://github.com/VectorSpaceLab/Search-SWE" target="_blank" rel="noreferrer">GitHub ↗</a></nav></div></header>
+<header class="home-header"><div class="home-header-inner"><a class="home-brand" href="/"><img src="/assets/logo.png" width="32" height="32" alt=""><span>Search-Engine Bench</span></a>
+<nav class="home-nav" aria-label="Main navigation"><a href="/">Overview</a><a href="/evaluation/">Run</a><a href="/leaderboard/" aria-current="page">Leaderboard</a><a href="/tasks/">Tasks</a><a href="https://github.com/VectorSpaceLab/Search-Engine-Bench" target="_blank" rel="noreferrer">GitHub ↗</a></nav></div></header>
 <main id="main-content" class="lb-main">{body}</main>
-<footer class="lb-footer"><span>Search-SWE · VectorSpaceLab</span><span>{local_label}Snapshot {esc(snapshot['observed_at'][:10])}</span><a href="#top">Back to top ↑</a></footer>
+<footer class="lb-footer"><span>Search-Engine Bench · VectorSpaceLab</span><span>{local_label}Snapshot {esc(snapshot['observed_at'][:10])}</span><a href="#top">Back to top ↑</a></footer>
 <script type="application/json" id="page-data">{embedded}</script></body></html>\n'''
 
 
@@ -273,7 +273,7 @@ def trial_page(trial, entry, snapshot, siblings):
     substitution = trial.get('model_substitution')
     coding_name = NAMES[substitution['actual_model']] if substitution else entry['name']
     commit = configuration.get('task_commit') or configuration.get('verifier_commit')
-    revision = f'<a href="https://github.com/VectorSpaceLab/Search-SWE/tree/{commit}/tasks/{task["name"]}" target="_blank" rel="noreferrer">Task at evaluation revision ↗</a>' if commit else ''
+    revision = f'<a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/tree/{commit}/tasks/{task["name"]}" target="_blank" rel="noreferrer">Task at evaluation revision ↗</a>' if commit else ''
     tabs = [('trajectory', 'Trajectory'), ('agent', 'Agent'), ('verifier', 'Verifier'),
             ('artifacts', 'Artifacts'), ('config', 'Config'), ('lock', 'Lock'),
             ('log', 'Log'), ('exception', 'Exception')]

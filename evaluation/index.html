@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Run Search-SWE evaluations with the CLI or your coding agent. Install, configure a run, and inspect scores and trajectories." />
+    <meta name="description" content="Run Search-Engine Bench evaluations with the CLI or your coding agent. Install, configure a run, and inspect scores and trajectories." />
     <meta name="theme-color" content="#ffffff" />
-    <title>Run — Search-SWE</title>
+    <title>Run — Search-Engine Bench</title>
     <link rel="icon" type="image/png" href="../assets/logo.png" />
     <link rel="apple-touch-icon" href="../assets/logo.png" />
     <link rel="stylesheet" href="../home-sections.css?v=8" />
@@ -15,16 +15,16 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="home-header">
       <div class="home-header-inner">
-        <a class="home-brand" href="../" aria-label="Search-SWE home">
+        <a class="home-brand" href="../" aria-label="Search-Engine Bench home">
           <img src="../assets/logo.png" width="32" height="32" alt="" />
-          <span>Search-SWE</span>
+          <span>Search-Engine Bench</span>
         </a>
         <nav class="home-nav" aria-label="Main navigation">
           <a href="../">Overview</a>
           <a href="./" aria-current="page">Run</a>
           <a href="../leaderboard/">Leaderboard</a>
           <a href="../tasks/">Tasks</a>
-          <a href="https://github.com/VectorSpaceLab/Search-SWE" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
     </header>
@@ -32,10 +32,10 @@
     <main id="main-content" class="evaluation-page">
       <header id="evaluation" class="home-intro evaluation-intro">
         <div class="home-section-heading">
-          <h1>Run Search-SWE</h1>
-          <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/quickstart.md" target="_blank" rel="noreferrer">Full guide <span aria-hidden="true">↗</span></a>
+          <h1>Run Search-Engine Bench</h1>
+          <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/quickstart.md" target="_blank" rel="noreferrer">Full guide <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="evaluation-lead">Run Search-SWE from your terminal or through your coding agent. Both use the same evaluation pipeline.</p>
+        <p class="evaluation-lead">Run Search-Engine Bench from your terminal or through your coding agent. Both use the same evaluation pipeline.</p>
         <nav class="evaluation-routes" aria-label="Run options">
           <a href="#cli">
             <span class="evaluation-route-title">CLI <span aria-hidden="true">↓</span></span>
@@ -51,8 +51,8 @@
       <aside class="evaluation-requirements" aria-labelledby="requirements-title">
         <h2 id="requirements-title">Before you start</h2>
         <div>
-          <p>Python 3.12+, Git and native Linux x86_64 with <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/runtime.md#prerequisites" target="_blank" rel="noreferrer">local rootful Docker</a>. GPU tasks need an NVIDIA GPU, a CUDA 13.0-compatible driver and Container Toolkit. Check the <a href="../tasks/">selected tasks</a> for resources. Some tasks also require <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/runtime.md#bounded-task-storage" target="_blank" rel="noreferrer">sudo and FUSE</a> or have specific <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/runtime.md#linux-cgroups" target="_blank" rel="noreferrer">cgroup v1 and v2 requirements</a>. Run <code>search-swe doctor</code> to check the host.</p>
-          <p>Enabled OpenRouter submission keys require a fixed <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/submission-models.md" target="_blank" rel="noreferrer">model allowlist</a>: <strong>47 models</strong> for the shared key, <strong>17</strong> for reasoning-query-rewriting. Apply it in OpenRouter before entering the key. Coding-agent and judge keys use separate model access.</p>
+          <p>Python 3.12+, Git and native Linux x86_64 with <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/runtime.md#prerequisites" target="_blank" rel="noreferrer">local rootful Docker</a>. GPU tasks need an NVIDIA GPU, a CUDA 13.0-compatible driver and Container Toolkit. Check the <a href="../tasks/">selected tasks</a> for resources. Some tasks also require <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/runtime.md#bounded-task-storage" target="_blank" rel="noreferrer">sudo and FUSE</a> or have specific <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/runtime.md#linux-cgroups" target="_blank" rel="noreferrer">cgroup v1 and v2 requirements</a>. Run <code>seb-cli doctor</code> to check the host.</p>
+          <p>Enabled OpenRouter submission keys require a fixed <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/submission-models.md" target="_blank" rel="noreferrer">model allowlist</a>: <strong>47 models</strong> for the shared key, <strong>17</strong> for reasoning-query-rewriting. Apply it in OpenRouter before entering the key. Coding-agent and judge keys use separate model access.</p>
           <p>The CLI checks these restrictions before saving settings or running tasks. Checks send short API requests; accepted requests may incur small charges.</p>
         </div>
       </aside>
@@ -63,35 +63,35 @@
             <h2 id="cli-title">CLI</h2>
             <p>Configure and launch an evaluation from your terminal.</p>
           </div>
-          <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/cli.md" target="_blank" rel="noreferrer">CLI reference <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/cli.md" target="_blank" rel="noreferrer">CLI reference <span aria-hidden="true">↗</span></a>
         </header>
         <ol class="evaluation-steps">
           <li>
             <div>
               <h3>Install the CLI</h3>
               <p>Install the CLI in your Python environment:</p>
-              <pre><code>pip install search-swe</code></pre>
+              <pre><code>pip install search-engine-bench-cli</code></pre>
             </div>
           </li>
           <li>
             <div>
               <h3>Choose your setting and tasks</h3>
-              <pre><code>search-swe run</code></pre>
-              <p>The wizard finds your checkout or helps you clone one to <code>~/Search-SWE</code> or a custom path, then remembers its location.</p>
+              <pre><code>seb-cli run</code></pre>
+              <p>The wizard finds your checkout or helps you clone one to <code>~/Search-Engine-Bench</code> or a custom path, then remembers its location.</p>
               <p>Choose your agent, provider, model and reasoning effort, enter missing keys, then select tasks and configure their services. Codex, Claude Code and Pi support integrated OpenRouter and direct routes, or <code>--provider native</code> for their Harbor adapters.</p>
-              <p>Antigravity CLI supports native mode and <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/agents.md#antigravity-cli-through-openrouter" target="_blank" rel="noreferrer">OpenRouter</a> with CLI 0.3.1 or later and a compatible checkout. <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/agents.md#claude-code-and-codex-subscriptions" target="_blank" rel="noreferrer">Claude Code and Codex subscriptions</a> use native mode with <code>--agent-config</code>.</p>
-              <p>Registered Harbor agents such as Gemini CLI, OpenCode and OpenHands use <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/agents.md#harbor-native-agents" target="_blank" rel="noreferrer">native mode</a>. Run <code>search-swe agents --agent NAME --json</code> to check an agent’s routes, version options and trajectory support.</p>
+              <p>Antigravity CLI supports native mode and <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/agents.md#antigravity-cli-through-openrouter" target="_blank" rel="noreferrer">OpenRouter</a> with CLI 0.1.0 or later and a compatible checkout. <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/agents.md#claude-code-and-codex-subscriptions" target="_blank" rel="noreferrer">Claude Code and Codex subscriptions</a> use native mode with <code>--agent-config</code>.</p>
+              <p>Registered Harbor agents such as Gemini CLI, OpenCode and OpenHands use <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/agents.md#harbor-native-agents" target="_blank" rel="noreferrer">native mode</a>. Run <code>seb-cli agents --agent NAME --json</code> to check an agent’s routes, version options and trajectory support.</p>
               <p class="evaluation-hint"><strong>Default setting:</strong> Codex + OpenRouter + GPT-6 Luna (max).</p>
-              <p class="evaluation-hint">See <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/agents.md" target="_blank" rel="noreferrer">supported agents and providers</a>. For Pi, <code>search-swe pi-models</code> lists providers and their model counts; add <code>--provider NAME</code> for exact model IDs.</p>
+              <p class="evaluation-hint">See <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/agents.md" target="_blank" rel="noreferrer">supported agents and providers</a>. For Pi, <code>seb-cli pi-models</code> lists providers and their model counts; add <code>--provider NAME</code> for exact model IDs.</p>
             </div>
           </li>
           <li>
             <div>
               <h3>Review resources and start</h3>
               <p>Review the task and cache locations, disk-space estimate and resource requirements. Choose sequential or parallel execution, then confirm to download and verify assets, prepare the coding agent, allocate resources and launch the run.</p>
-              <p class="evaluation-hint">Codex, Claude Code, Pi, Gemini CLI and Antigravity CLI are installed automatically, checked against the selected version and cached for reuse. Use <code>--agent-version VERSION</code> to select an exact version, or <code>default</code> for the checkout’s default. See <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/agents.md#harness-versions-and-installation" target="_blank" rel="noreferrer">versions and installation</a>.</p>
-              <p class="evaluation-hint">The Hugging Face cache takes space in addition to task files. Set <code>HF_HUB_CACHE</code> in your shell or selected <code>.env</code> to move it to another disk; task copies stay in the checkout. See the <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/assets.md#disk-space-and-cache-locations" target="_blank" rel="noreferrer">storage guide</a>.</p>
-              <p class="evaluation-hint">Use <code>search-swe info</code> to inspect your checkout. Between evaluation batches, preview updates with <code>search-swe update --check</code>, then apply them with <code>search-swe update</code>. See the <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/cli.md#update-tasks-and-inspect-the-checkout" target="_blank" rel="noreferrer">update guide</a>.</p>
+              <p class="evaluation-hint">Codex, Claude Code, Pi, Gemini CLI and Antigravity CLI are installed automatically, checked against the selected version and cached for reuse. Use <code>--agent-version VERSION</code> to select an exact version, or <code>default</code> for the checkout’s default. See <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/agents.md#harness-versions-and-installation" target="_blank" rel="noreferrer">versions and installation</a>.</p>
+              <p class="evaluation-hint">The Hugging Face cache takes space in addition to task files. Set <code>HF_HUB_CACHE</code> in your shell or selected <code>.env</code> to move it to another disk; task copies stay in the checkout. See the <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/assets.md#disk-space-and-cache-locations" target="_blank" rel="noreferrer">storage guide</a>.</p>
+              <p class="evaluation-hint">Use <code>seb-cli info</code> to inspect your checkout. Between evaluation batches, preview updates with <code>seb-cli update --check</code>, then apply them with <code>seb-cli update</code>. See the <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/cli.md#update-tasks-and-inspect-the-checkout" target="_blank" rel="noreferrer">update guide</a>.</p>
             </div>
           </li>
         </ol>
@@ -103,35 +103,35 @@
             <h2 id="agent-title">Coding agent</h2>
             <p>Let your agent configure the run, monitor progress and report results.</p>
           </div>
-          <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/quickstart.md#run-with-your-agent" target="_blank" rel="noreferrer">Agent guide <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/quickstart.md#run-with-your-agent" target="_blank" rel="noreferrer">Agent guide <span aria-hidden="true">↗</span></a>
         </header>
         <ol class="evaluation-steps">
           <li>
             <div>
               <h3>Prepare the evaluation host</h3>
               <p>Select or clone a checkout and save your settings without starting an evaluation:</p>
-              <pre><code>pip install search-swe
-search-swe configure</code></pre>
+              <pre><code>pip install search-engine-bench-cli
+seb-cli configure</code></pre>
             </div>
           </li>
           <li>
             <div>
               <h3>Install or update the evaluation skill</h3>
               <p>Run this in your agent’s workspace, then reload its skills or start a new session:</p>
-              <pre><code>npx skills add VectorSpaceLab/Search-SWE --skill run-searchswe-evaluation -a codex</code></pre>
+              <pre><code>npx skills add VectorSpaceLab/Search-Engine-Bench --skill run-seb-evaluation -a codex</code></pre>
               <p class="evaluation-hint">Requires Node.js 22.20+. The example uses Codex; replace <code>codex</code> with your supported agent, such as <code>claude-code</code>.</p>
-              <p class="evaluation-hint">For other installers and setup options, see the <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/quickstart.md#skill-installation-options" target="_blank" rel="noreferrer">installation guide</a>.</p>
+              <p class="evaluation-hint">For other installers and setup options, see the <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/quickstart.md#skill-installation-options" target="_blank" rel="noreferrer">installation guide</a>.</p>
               <p class="evaluation-hint">For an existing project installation, run these in the same workspace, then reload skills or start a new session:</p>
               <pre><code>npx skills check -p
-npx skills update run-searchswe-evaluation -p</code></pre>
-              <p class="evaluation-hint">Use <code>-g</code> for a global installation. The skill, Python package and task checkout update separately; see the <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/quickstart.md#update-the-skill" target="_blank" rel="noreferrer">skill update guide</a> for release alignment and local-path installations.</p>
+npx skills update run-seb-evaluation -p</code></pre>
+              <p class="evaluation-hint">Use <code>-g</code> for a global installation. The skill, Python package and task checkout update separately; see the <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/quickstart.md#update-the-skill" target="_blank" rel="noreferrer">skill update guide</a> for release alignment and local-path installations.</p>
             </div>
           </li>
           <li>
             <div>
               <h3>Describe your experiment</h3>
               <p>Give your agent the checkout location, Python environment, model settings and tasks. For example:</p>
-              <blockquote>Use run-searchswe-evaluation with the checkout at /path/to/Search-SWE. Run agentic-search and agentic-search-vectorless with Codex + OpenRouter + openai/gpt-6-luna, max reasoning and concurrency 2. Reuse my .env, monitor progress and report scores, verifier health and result paths.</blockquote>
+              <blockquote>Use run-seb-evaluation with the checkout at /path/to/Search-Engine-Bench. Run agentic-search and agentic-search-vectorless with Codex + OpenRouter + openai/gpt-6-luna, max reasoning and concurrency 2. Reuse my .env, monitor progress and report scores, verifier health and result paths.</blockquote>
               <p class="evaluation-hint">The agent coordinating the run can differ from the agent and model being evaluated.</p>
               <p class="evaluation-hint">If keys are missing, the agent guides you through local prompts or your private <code>.env</code>. Keep key values out of chat.</p>
             </div>
@@ -145,16 +145,16 @@ npx skills update run-searchswe-evaluation -p</code></pre>
         <pre><code>jobs/evaluations/&lt;run&gt;/</code></pre>
         <p>Open the printed path and follow <code>run.json</code> to the task scores, logs and verifier status. A valid zero is a completed result. A setup failure is marked <code>failed</code>, and a verifier failure is marked <code>invalid-measurement</code>.</p>
         <h3 id="regrade">Regrade a saved trial</h3>
-        <p>Use CLI 0.3.1 or later with a compatible checkout and the original Harbor trial directory. The preview checks the saved files and verifier settings.</p>
-        <pre><code>search-swe regrade /path/to/original-trial --dry-run
-search-swe regrade /path/to/original-trial</code></pre>
-        <p>Only the verifier runs. It keeps the original trial and writes the new result under <code>jobs/regrades/</code> by default. Large-scale Formula Retrieval requires a full run because it uses development-phase memory evidence. <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/cli.md#regrade-a-recorded-trial" target="_blank" rel="noreferrer">Regrade guide</a></p>
+        <p>Use CLI 0.1.0 or later with a compatible checkout and the original Harbor trial directory. The preview checks the saved files and verifier settings.</p>
+        <pre><code>seb-cli regrade /path/to/original-trial --dry-run
+seb-cli regrade /path/to/original-trial</code></pre>
+        <p>Only the verifier runs. It keeps the original trial and writes the new result under <code>jobs/regrades/</code> by default. Large-scale Formula Retrieval requires a full run because it uses development-phase memory evidence. <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/cli.md#regrade-a-recorded-trial" target="_blank" rel="noreferrer">Regrade guide</a></p>
         <p id="construction">Harbor isolates coding and verification. Scores reflect held-out search quality, correctness, resource limits and evaluation integrity.</p>
         <a class="evaluation-results-link" href="../leaderboard/">Explore published scores and trajectories <span aria-hidden="true">→</span></a>
       </section>
 
       <footer class="home-footer">
-        <span>Search-SWE · VectorSpaceLab</span>
+        <span>Search-Engine Bench · VectorSpaceLab</span>
         <a href="#top">Back to top ↑</a>
       </footer>
     </main>

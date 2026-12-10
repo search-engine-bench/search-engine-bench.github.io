@@ -2,7 +2,7 @@
 
 Retrieve artwork from a partial sketch and scene description using frozen CLIP on **one GPU**, with at most **30 minutes of fusion adaptation**. Combine incomplete visual cues with text of varying detail. Quality balances top-three recall and reciprocal rank across three description levels; the reference quality maps to 15/100.
 
-* **Task name**: `search-swe/sketch-text-search`
+* **Task name**: `search-engine-bench/sketch-text-search`
 * **Domain**: `sketch and text retrieval`
 * **Primary focus**: `Partial-sketch and text fusion`
 * **Primary metric**: `LevelMacroRecallMRR@3`
@@ -61,7 +61,7 @@ Build, query coverage, IDs, scores and stage limits must be valid. On a query-ca
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/sketch-text-search/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/sketch-text-search/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/sketch-text-search/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/sketch-text-search/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/sketch-text-search/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/sketch-text-search/task.toml)
 for the complete contract at the synchronized benchmark revision.

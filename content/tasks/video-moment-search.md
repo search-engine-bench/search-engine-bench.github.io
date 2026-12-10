@@ -2,7 +2,7 @@
 
 Locate a described video interval from frozen frame features on **one GPU**, with fine scoring of at most **64 intervals per request**. Raw video is unavailable; boundaries must follow the supplied time grid. Quality combines temporal overlap and threshold hits, normalized by the best grid-feasible interval; the reference quality maps to 15/100. Optional trainable components are limited to five million parameters.
 
-* **Task name**: `search-swe/video-moment-search`
+* **Task name**: `search-engine-bench/video-moment-search`
 * **Domain**: `temporal video retrieval`
 * **Primary focus**: `Temporal localization from fixed frame features`
 * **Primary metric**: `Grid-normalized temporal-overlap utility`
@@ -73,7 +73,7 @@ invalidates that call.
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/video-moment-search/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/video-moment-search/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/video-moment-search/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/video-moment-search/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/video-moment-search/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/video-moment-search/task.toml)
 for the complete contract at the synchronized benchmark revision.

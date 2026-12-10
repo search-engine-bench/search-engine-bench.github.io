@@ -2,7 +2,7 @@
 
 Return exact filtered Top-10 neighbors from **ten million vectors** within **15 ms median latency**, using **8 CPUs and 16 GiB RAM**. A real Faiss ANN index must honor all tag filters and survive relocation. Each query earns credit only when all ten measured responses are exact and identical and both locations meet the latency limit; partial recall earns nothing.
 
-* **Task name**: `search-swe/filtered-ann-retrieval`
+* **Task name**: `search-engine-bench/filtered-ann-retrieval`
 * **Domain**: `filtered vector search`
 * **Primary focus**: `Exact filtered results with approximate indexing`
 * **Primary metric**: `Exact Top-10 success rate after latency and relocation checks`
@@ -36,7 +36,7 @@ The verifier measures each of 30 hidden queries five times before relocation and
 
 The integrity audit runs independently three times. Its reported value is the mean of the three binary decisions; all three must accept for a positive task reward. Missing, failed or malformed audit evidence invalidates the measurement.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/filtered-ann-retrieval/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/filtered-ann-retrieval/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/filtered-ann-retrieval/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/filtered-ann-retrieval/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/filtered-ann-retrieval/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/filtered-ann-retrieval/task.toml)
 for the complete contract at the synchronized benchmark revision.

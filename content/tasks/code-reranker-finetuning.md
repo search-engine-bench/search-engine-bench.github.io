@@ -2,7 +2,7 @@
 
 Fine-tune a fixed BGE reranker **offline in six hours on one GPU**, changing weights but preserving the architecture and tokenizer. Improve top-five code retrieval within a frozen 200–400-document candidate pool. Reward is Accuracy@5 gain normalized by the remaining candidate-pool headroom; a document missed by the first stage cannot be recovered.
 
-* **Task name**: `search-swe/code-reranker-finetuning`
+* **Task name**: `search-engine-bench/code-reranker-finetuning`
 * **Domain**: `code retrieval`
 * **Primary focus**: `Fixed-backbone cross-encoder fine-tuning`
 * **Primary metric**: `Accuracy@5 gain normalized by candidate headroom`
@@ -68,6 +68,6 @@ All 200 questions remain in every denominator, including first-stage misses.
 Invalid checkpoints, loading failures or phase timeouts yield zero. Scoring and
 checkpoint checks are deterministic; there is no trajectory judge.
 
-The full contract is in the benchmark's [task instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/code-reranker-finetuning/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/code-reranker-finetuning/README.md),
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/code-reranker-finetuning/task.toml).
+The full contract is in the benchmark's [task instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/code-reranker-finetuning/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/code-reranker-finetuning/README.md),
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/code-reranker-finetuning/task.toml).

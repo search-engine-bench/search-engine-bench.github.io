@@ -2,7 +2,7 @@
 
 Search 250,000 passages with cheap vectors, **20 expensive distance evaluations** per query and a **two-second median** response limit. Choose which candidates deserve scarce accurate scores without seeing the expensive vectors. CPU-only retrieval earns normalized nDCG@10 gains above a frozen baseline; full credit reaches the exact expensive-search reference, and extra speed earns no bonus.
 
-* **Task name**: `search-swe/budgeted-bimetric-retrieval`
+* **Task name**: `search-engine-bench/budgeted-bimetric-retrieval`
 * **Domain**: `budgeted vector retrieval`
 * **Primary focus**: `Selective use of costly distance feedback`
 * **Primary metric**: `baseline-normalized mean nDCG@10`
@@ -15,7 +15,7 @@ Search 250,000 passages with cheap vectors, **20 expensive distance evaluations*
 
 Offline CPU retrieval. Development divides the 16 CPUs/32 GiB between solver (15/31) and scorer (1/1); verification shares the full allocation. Build and reloads share 3,600 seconds. Each query must meet a two-second median complete-response time across five measurements, with a three-second execution cap per measurement, including service calls and output. Storage includes fixed assets, submission, index and caches.
 
-See the [Linux cgroup requirements](https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/runtime.md#linux-cgroups) for the resource evidence required on cgroup v1 and v2 hosts.
+See the [Linux cgroup requirements](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/runtime.md#linux-cgroups) for the resource evidence required on cgroup v1 and v2 hosts.
 
 ## Public input and output contract
 
@@ -41,7 +41,7 @@ Mean nDCG@10 over all 3,452 queries gives Q, including failed queries as zero. R
 
 The integrity audit runs independently three times. Its reported value is the mean of the three binary decisions; all three must accept for a positive task reward. Missing, failed or malformed audit evidence invalidates the measurement.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/budgeted-bimetric-retrieval/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/budgeted-bimetric-retrieval/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/budgeted-bimetric-retrieval/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/budgeted-bimetric-retrieval/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/budgeted-bimetric-retrieval/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/budgeted-bimetric-retrieval/task.toml)
 for the complete contract at the synchronized benchmark revision.

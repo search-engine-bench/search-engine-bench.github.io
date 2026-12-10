@@ -92,18 +92,18 @@ class SDKReadTests(unittest.TestCase):
             requests.append(request)
             if len(requests) == 1:
                 return httpx.Response(429, headers={'Retry-After': '0'})
-            return httpx.Response(200, json={'id': 'search-swe/trajectories', 'sha': 'a' * 40,
+            return httpx.Response(200, json={'id': 'search-engine-bench/trajectories', 'sha': 'a' * 40,
                                               'private': False, 'gated': False})
         api = self.api(handler)
         with patch('huggingface_hub.constants.HF_HUB_DISABLE_IMPLICIT_TOKEN', True):
-            info = api.repo_info('search-swe/trajectories', repo_type='dataset', revision='main', expand=['sha', 'private', 'gated'])
+            info = api.repo_info('search-engine-bench/trajectories', repo_type='dataset', revision='main', expand=['sha', 'private', 'gated'])
         self.assertEqual(info.sha, 'a' * 40)
         self.assertEqual(len(requests), 2)
         self.assertTrue(all(r.headers['authorization'] == 'Bearer fixture-token' for r in requests))
 
     def test_pagination_retries_only_the_page_that_was_limited(self):
         calls = []
-        endpoint = 'https://huggingface.co/api/datasets/search-swe/trajectories/tree/' + 'a' * 40
+        endpoint = 'https://huggingface.co/api/datasets/search-engine-bench/trajectories/tree/' + 'a' * 40
         def handler(request):
             page = 'second' if request.url.params.get('cursor') else 'first'
             calls.append(page)
@@ -111,7 +111,7 @@ class SDKReadTests(unittest.TestCase):
                 return httpx.Response(429, headers={'RateLimit': '"api";r=0;t=0'})
             headers = {'Link': f'<{endpoint}?cursor=two>; rel="next"'} if page == 'first' else {}
             return httpx.Response(200, headers=headers, json=[{'type': 'file', 'oid': 'b' * 40, 'size': 3, 'path': page}])
-        files = list(self.api(handler).list_repo_tree('search-swe/trajectories', revision='a' * 40, repo_type='dataset', recursive=True))
+        files = list(self.api(handler).list_repo_tree('search-engine-bench/trajectories', revision='a' * 40, repo_type='dataset', recursive=True))
         self.assertEqual([f.path for f in files], ['first', 'second'])
         self.assertEqual(calls, ['first', 'first', 'second', 'second'])
 
@@ -120,7 +120,7 @@ class SDKReadTests(unittest.TestCase):
         def handler(request):
             requests.append(request)
             return httpx.Response(429, headers={'Retry-After': '0'}) if len(requests) == 1 else httpx.Response(200, json=[])
-        self.assertEqual(self.api(handler).get_paths_info('search-swe/trajectories', ['README.md'], repo_type='dataset'), [])
+        self.assertEqual(self.api(handler).get_paths_info('search-engine-bench/trajectories', ['README.md'], repo_type='dataset'), [])
         self.assertEqual(len(requests), 2)
         self.assertEqual(requests[0].content, requests[1].content)
 
@@ -133,7 +133,7 @@ class SDKReadTests(unittest.TestCase):
             if len(calls) == 2:
                 return httpx.Response(503)
             return httpx.Response(200, json=[])
-        self.assertEqual(self.api(handler).get_paths_info('search-swe/trajectories', ['README.md'], repo_type='dataset'), [])
+        self.assertEqual(self.api(handler).get_paths_info('search-engine-bench/trajectories', ['README.md'], repo_type='dataset'), [])
         self.assertEqual(len(calls), 3)
 
     def test_transient_mutation_failures_are_not_replayed(self):

@@ -2,7 +2,7 @@
 
 Retrieve photographs matching an image plus a requested change, using **one GPU** and at most **100 additional candidate-image inspections per request**. Preserve the reference image’s relevant content while applying the modification. Quality combines CIRCO average precision and CIRR recall with equal source weight; the reference quality maps to 20/100 and perfect quality to 100.
 
-* **Task name**: `search-swe/composed-image-search`
+* **Task name**: `search-engine-bench/composed-image-search`
 * **Domain**: `composed image retrieval`
 * **Primary focus**: `Reference-image and modification-text composition`
 * **Primary metric**: `Equal-source mean of CIRCO average precision and CIRR recall`
@@ -62,7 +62,7 @@ Build, query coverage, IDs, scores and stage limits must be valid. On a query-ca
 
 The integrity audit runs independently three times. Its reported value is the mean of the three binary decisions; all three must accept for a positive task reward. Missing, failed or malformed audit evidence invalidates the measurement.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/composed-image-search/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/composed-image-search/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/composed-image-search/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/composed-image-search/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/composed-image-search/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/composed-image-search/task.toml)
 for the complete contract at the synchronized benchmark revision.

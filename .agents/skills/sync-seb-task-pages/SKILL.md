@@ -1,18 +1,18 @@
 ---
-name: sync-searchswe-task-pages
-description: Sync task descriptions and the task catalog in the Search-SWE homepage repository from a local benchmark checkout after task contributions are added or revised. Also align the homepage contribution summary when requested. Use for website content, not benchmark task authoring or evaluation.
+name: sync-seb-task-pages
+description: Sync task descriptions and the task catalog in the Search-Engine Bench homepage repository from a local benchmark checkout after task contributions are added or revised. Also align the homepage contribution summary when requested. Use for website content, not benchmark task authoring or evaluation.
 ---
 
-# Sync Search-SWE Task Pages
+# Sync Search-Engine Bench Task Pages
 
 Update the website's editable task sources and regenerate its static pages from
-the public contracts in a user-selected Search-SWE checkout. This skill belongs
+the public contracts in a user-selected Search-Engine Bench checkout. This skill belongs
 under `.agents/skills/` in the homepage repository; no `AGENTS.md` is needed.
 
 ## Establish the source and scope
 
 Resolve the homepage root and benchmark root explicitly. Prefer the path supplied
-by the user; a sibling `../Search-SWE` is a candidate, not proof of identity.
+by the user; a sibling `../Search-Engine-Bench` is a candidate, not proof of identity.
 Read both worktree statuses and record the benchmark HEAD. Preserve existing
 edits. Use the selected local snapshot without an implicit pull, commit, push,
 or deployment.
@@ -100,7 +100,7 @@ Create or update `content/tasks/<name>.md` with:
   positive-score reference anchors. Preserve exact formulas and secondary limits
   in the body without repeating generic explanations.
 - Metadata lines matching existing settings: `Task name` in the form
-  `search-swe/<name>`, `Domain`, `Primary focus`, `Primary metric`, and `Tags`.
+  `search-engine-bench/<name>`, `Domain`, `Primary focus`, `Primary metric`, and `Tags`.
 - Runtime and requirements, public input/output contract, and evaluation sections.
   Preserve meaningful distinctions between quality gates, rewarded metrics,
   diagnostics, timeouts, and infrastructure failures.

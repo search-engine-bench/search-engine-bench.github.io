@@ -2,7 +2,7 @@
 
 Find evidence pages within a document on **one GPU**, applying query-dependent fine scoring to at most **40 pages per request**. Encoders stay frozen; an optional component is limited to five million trainable parameters and 45 minutes of training. Page-set F1 penalizes both missed evidence and extra pages; the reference quality maps to 20/100.
 
-* **Task name**: `search-swe/layout-page-search`
+* **Task name**: `search-engine-bench/layout-page-search`
 * **Domain**: `document evidence pages`
 * **Primary focus**: `Evidence selection under a page-scoring budget`
 * **Primary metric**: `EvidencePageSetF1`
@@ -61,7 +61,7 @@ Build, query coverage, IDs, scores and stage limits must be valid. On a query-ca
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/layout-page-search/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/layout-page-search/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/layout-page-search/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/layout-page-search/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/layout-page-search/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/layout-page-search/task.toml)
 for the complete contract at the synchronized benchmark revision.

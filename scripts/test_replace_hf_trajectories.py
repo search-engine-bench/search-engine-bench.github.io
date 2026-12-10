@@ -92,7 +92,7 @@ class ReplacementTests(unittest.TestCase):
              patch.object(replace, 'check_site_snapshot', return_value='site-hash'), \
              patch.object(replace, 'activate') as activate:
             replace.apply(self.plan, self.package, self.manifest, 'site-hash', self.plan_path,
-                          'https://search-swe.github.io', api=self.api)
+                          'https://search-engine-bench.github.io', api=self.api)
             return activate
 
     def test_verified_upload_precedes_exact_deletion_and_activation(self):

@@ -211,7 +211,7 @@ def main():
     parser.add_argument('--base-package', type=Path, default=DEFAULT_PACKAGE)
     parser.add_argument('--package', type=Path, default=PRUNED_PACKAGE)
     parser.add_argument('--plan', type=Path, default=DEFAULT_PLAN)
-    parser.add_argument('--site-origin', default='https://search-swe.github.io')
+    parser.add_argument('--site-origin', default='https://search-engine-bench.github.io')
     args = parser.parse_args()
     if args.prepare:
         if not args.jobs:

@@ -224,10 +224,10 @@ publication dates. Full commit SHAs identify immutable versions. The verified
 revision is recorded in [`storage.json`](storage.json) and the private receipt
 `.build/hf-trajectories-fable52-uploaded.json`. The website uses that immutable revision.
 The Step 5 publication uses the immutable revision
-[`a4d445dc0b8f8324fbc959fe57885c5474c7b939`](https://huggingface.co/datasets/search-swe/trajectories/commit/a4d445dc0b8f8324fbc959fe57885c5474c7b939).
+[`a4d445dc0b8f8324fbc959fe57885c5474c7b939`](https://huggingface.co/datasets/search-engine-bench/trajectories/commit/a4d445dc0b8f8324fbc959fe57885c5474c7b939).
 
 The preceding MiMo publication was
-[`16c6a5e364e2a09609cf85df85484795dcbbe4e8`](https://huggingface.co/datasets/search-swe/trajectories/commit/16c6a5e364e2a09609cf85df85484795dcbbe4e8).
+[`16c6a5e364e2a09609cf85df85484795dcbbe4e8`](https://huggingface.co/datasets/search-engine-bench/trajectories/commit/16c6a5e364e2a09609cf85df85484795dcbbe4e8).
 All 267,627 remote files passed size and content-hash checks. Anonymous downloads
 and CORS passed, including 13 additional samples covering both MiMo settings
 and the supplemented original coding records.

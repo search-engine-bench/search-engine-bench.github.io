@@ -2,7 +2,7 @@
 
 Find three papers whose methods address a proposed research problem, processing **122 queries in 12 seconds on one GPU**. Retrieve transferable methods rather than merely similar topics, using the supplied Stella encoder and permitted resources. Reward is Recall@3 gain above 0.310109, normalized to the attainable top-three ceiling; the whole batch must finish on time.
 
-* **Task name**: `search-swe/methodology-inspiration-retrieval`
+* **Task name**: `search-engine-bench/methodology-inspiration-retrieval`
 * **Domain**: `research-method retrieval`
 * **Primary focus**: `Method transfer beyond topical similarity`
 * **Primary metric**: `Mean Recall@3 improvement`
@@ -33,7 +33,7 @@ Q is mean Recall@3 across 122 held-out queries. Reward is `clip((Q-B)/(U-B),0,1)
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/methodology-inspiration-retrieval/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/methodology-inspiration-retrieval/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/methodology-inspiration-retrieval/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/methodology-inspiration-retrieval/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/methodology-inspiration-retrieval/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/methodology-inspiration-retrieval/task.toml)
 for the complete contract at the synchronized benchmark revision.

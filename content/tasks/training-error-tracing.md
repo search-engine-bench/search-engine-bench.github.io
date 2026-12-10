@@ -2,7 +2,7 @@
 
 Find modified training records linked to generation errors using **one GPU**, **16 GiB host RAM** and **ten seconds per query**. Every repetition must reach macro precision@10 of 0.98 and at least 0.80 in each group. Passing earns 0.2 reward; then reduce the product of latency and GPU-memory ratios toward half the paired control’s cost for full credit.
 
-* **Task name**: `search-swe/training-error-tracing`
+* **Task name**: `search-engine-bench/training-error-tracing`
 * **Domain**: `training-record retrieval`
 * **Primary focus**: `Efficient retrieval of modified training records`
 * **Primary metric**: `Latency–memory reward after precision@10 gates`
@@ -15,7 +15,7 @@ Find modified training records linked to generation errors using **one GPU**, **
 
 Four-hour development, fixed compact Qwen2.5-7B diagnostic probe, offline submission. Preparation: 1,800 seconds; each query execution: ten seconds. A separate retrieval ranker may be trained during development, but the probe/tokenizer remain fixed and verification cannot train.
 
-See the [Linux cgroup requirements](https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/runtime.md#linux-cgroups) for the resource evidence required on cgroup v1 and v2 hosts.
+See the [Linux cgroup requirements](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/runtime.md#linux-cgroups) for the resource evidence required on cgroup v1 and v2 hosts.
 
 ## Public input and output contract
 
@@ -37,7 +37,7 @@ T aggregates per-query median times, then groups equally. M is sampled peak GPU 
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/training-error-tracing/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/training-error-tracing/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/training-error-tracing/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/training-error-tracing/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/training-error-tracing/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/training-error-tracing/task.toml)
 for the complete contract at the synchronized benchmark revision.

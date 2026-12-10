@@ -2,7 +2,7 @@
 
 Make query embeddings obey changed relevance instructions with a **512 KiB deployment payload**, one E5 forward pass and **one-second median queries**. Document vectors remain fixed. Reward measures how much rankings respond to the instruction change, normalized against FollowIR-7B, while six relevance checks must retain at least 90% of their query-only references. Serving uses one GPU.
 
-* **Task name**: `search-swe/instruction-following-embedding`
+* **Task name**: `search-engine-bench/instruction-following-embedding`
 * **Domain**: `compact query adapters`
 * **Primary focus**: `Instruction-sensitive ranking with compact adaptation`
 * **Primary metric**: `Harmonic mean of three positive subset p-MRR values (otherwise zero), gated by six nDCG@10 checks`
@@ -42,7 +42,7 @@ Six subset/version nDCG@10 gates require at least 90% of frozen query-only refer
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/instruction-following-embedding/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/instruction-following-embedding/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/instruction-following-embedding/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/instruction-following-embedding/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/instruction-following-embedding/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/instruction-following-embedding/task.toml)
 for the complete contract at the synchronized benchmark revision.

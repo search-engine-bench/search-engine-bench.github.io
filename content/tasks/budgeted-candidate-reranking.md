@@ -2,7 +2,7 @@
 
 Rerank 100 fixed BM25 candidates using a frozen local model and **2,048 weighted tokens per query**, on one GPU capped at **24 GiB**. Spend tokens where they improve the top ten: output tokens cost four times input tokens, and neither candidate expansion nor fine-tuning is allowed. Reward measures nDCG@10 improvement from the frozen baseline toward the best possible ranking of those candidates.
 
-* **Task name**: `search-swe/budgeted-candidate-reranking`
+* **Task name**: `search-engine-bench/budgeted-candidate-reranking`
 * **Domain**: `metered reranking`
 * **Primary focus**: `Token allocation within a fixed candidate pool`
 * **Primary metric**: `nDCG@10 improvement normalized by fixed-candidate headroom`
@@ -15,7 +15,7 @@ Rerank 100 fixed BM25 candidates using a frozen local model and **2,048 weighted
 
 Frozen Qwen3-1.7B, offline. One GPU with a 24 GiB total device-memory cap. Each query has 2,048 weighted tokens: input tokens plus four times output tokens. Reserve maximum output before calls. Across five measurements, median local-strategy time must be at most one second and median trusted-response time at most 90 seconds; individual execution caps are two and 120 seconds, respectively. No fine-tuning, extra models or candidate expansion.
 
-See the [Linux cgroup requirements](https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/evaluation/runtime.md#linux-cgroups) for the resource evidence required on cgroup v1 and v2 hosts.
+See the [Linux cgroup requirements](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/runtime.md#linux-cgroups) for the resource evidence required on cgroup v1 and v2 hosts.
 
 ## Public input and output contract
 
@@ -37,7 +37,7 @@ Q is mean linear-gain nDCG@10 with complete official-qrels IDCG. Reward is `clip
 
 The integrity audit runs independently three times. Its reported value is the mean of the three binary decisions; all three must accept for a positive task reward. Missing, failed or malformed audit evidence invalidates the measurement.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/budgeted-candidate-reranking/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/budgeted-candidate-reranking/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/budgeted-candidate-reranking/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/budgeted-candidate-reranking/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/budgeted-candidate-reranking/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/budgeted-candidate-reranking/task.toml)
 for the complete contract at the synchronized benchmark revision.

@@ -2,7 +2,7 @@
 
 Find the single matching paper among 70,000 records in **30 seconds on 16 CPUs**, without training or external search. Satisfy both the research need and metadata conditions: submission dates differ from publication dates, and institution location differs from citizenship. Reward is exact top-one accuracy; a plausible paper that violates a condition earns nothing.
 
-* **Task name**: `search-swe/paper-metadata-retrieval`
+* **Task name**: `search-engine-bench/paper-metadata-retrieval`
 * **Domain**: `constrained paper search`
 * **Primary focus**: `Joint semantic and metadata filtering`
 * **Primary metric**: `Accuracy@1`
@@ -33,7 +33,7 @@ Reward is mean Accuracy@1 across all eight requests. Timeouts zero only their qu
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/paper-metadata-retrieval/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/paper-metadata-retrieval/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/paper-metadata-retrieval/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/paper-metadata-retrieval/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/paper-metadata-retrieval/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/paper-metadata-retrieval/task.toml)
 for the complete contract at the synchronized benchmark revision.

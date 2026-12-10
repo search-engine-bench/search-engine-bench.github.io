@@ -2,7 +2,7 @@
 
 Adapt multilingual E5 for Khmer-to-English retrieval **offline in six hours on one GPU**, with only **three labeled question/answer examples**. Preserve the encoder architecture and tokenizer while bridging the language gap. Quality is the fraction of questions with an answer-bearing passage in the top 100; the reference recall of 0.595 maps to 15/100.
 
-* **Task name**: `search-swe/khmer-embedding-training`
+* **Task name**: `search-engine-bench/khmer-embedding-training`
 * **Domain**: `cross-language training`
 * **Primary focus**: `Low-supervision cross-language adaptation`
 * **Primary metric**: `Recall@100`
@@ -59,7 +59,7 @@ to submitted build and retrieval processes.
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/khmer-embedding-training/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/khmer-embedding-training/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/khmer-embedding-training/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/khmer-embedding-training/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/khmer-embedding-training/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/khmer-embedding-training/task.toml)
 for the complete contract at the synchronized benchmark revision.

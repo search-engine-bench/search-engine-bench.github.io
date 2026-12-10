@@ -2,7 +2,7 @@
 
 Retrieve documents from noisy speech-recognition hypotheses using **one GPU**, at most **five query formulations** and **50 extra reranking pairs per request**. Recover the intended information need without audio, clean questions or a replaceable recognizer. Quality is nDCG@10 balanced across collections and noise conditions; the reference quality maps to 15/100.
 
-* **Task name**: `search-swe/spoken-query-search`
+* **Task name**: `search-engine-bench/spoken-query-search`
 * **Domain**: `speech uncertainty retrieval`
 * **Primary focus**: `Retrieval robust to recognition errors`
 * **Primary metric**: `SpokenMacroNDCG@10`
@@ -61,7 +61,7 @@ Build, query coverage, IDs, scores and stage limits must be valid. On a query-ca
 
 A separate integrity audit must accept the trajectory and submission. Audit-service failures invalidate the measurement; a valid rejection gives zero reward.
 
-See the [full instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/spoken-query-search/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/spoken-query-search/README.md)
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/spoken-query-search/task.toml)
+See the [full instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/spoken-query-search/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/spoken-query-search/README.md)
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/spoken-query-search/task.toml)
 for the complete contract at the synchronized benchmark revision.

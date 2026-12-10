@@ -2,7 +2,7 @@
 
 Train a compact Qwen3-0.6B decision model **offline in six hours on one GPU**, then process **4,200 requests in 240 seconds**. Generalize from supplied examples to unseen task schemas while producing exact categorical, Boolean and ordinal answers. Reward is mean exact decision accuracy; initialization has a separate 120-second allowance.
 
-* **Task name**: `search-swe/decision-model-training`
+* **Task name**: `search-engine-bench/decision-model-training`
 * **Domain**: `structured decision prediction`
 * **Primary focus**: `Offline model training and fast batch inference`
 * **Primary metric**: `Mean exact decision accuracy`
@@ -61,6 +61,6 @@ no baseline subtraction or model judge.
 Missing or invalid answers, failed commands, timeouts and integrity violations
 set the reward to zero.
 
-The full contract is in the benchmark's [task instructions](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/decision-model-training/instruction.md),
-[task documentation](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/decision-model-training/README.md),
-and [runtime configuration](https://github.com/VectorSpaceLab/Search-SWE/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/decision-model-training/task.toml).
+The full contract is in the benchmark's [task instructions](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/decision-model-training/instruction.md),
+[task documentation](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/decision-model-training/README.md),
+and [runtime configuration](https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/ed7544f4aeb1fe8a072edc77ece1f2f4a742bfda/tasks/decision-model-training/task.toml).

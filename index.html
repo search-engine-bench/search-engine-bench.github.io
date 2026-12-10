@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Search-SWE evaluates coding agents on implementing and optimizing real search systems under fixed resource constraints." />
+    <meta name="description" content="Search-Engine Bench evaluates coding agents on implementing and optimizing real search systems under fixed resource constraints." />
     <meta name="theme-color" content="#ffffff" />
-    <title>Search-SWE — Benchmarking Coding Agents on Building and Optimizing Search Engines</title>
+    <title>Search-Engine Bench — Benchmarking Coding Agents on Building and Optimizing Search Engines</title>
     <link rel="icon" type="image/png" href="assets/logo.png" />
     <link rel="apple-touch-icon" href="assets/logo.png" />
     <link rel="stylesheet" href="home-sections.css?v=8" />
@@ -24,16 +24,16 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="home-header">
       <div class="home-header-inner">
-        <a class="home-brand" href="./" aria-label="Search-SWE home">
+        <a class="home-brand" href="./" aria-label="Search-Engine Bench home">
           <img src="assets/logo.png" width="32" height="32" alt="" />
-          <span>Search-SWE</span>
+          <span>Search-Engine Bench</span>
         </a>
         <nav class="home-nav" aria-label="Main navigation">
           <a href="./" aria-current="page">Overview</a>
           <a href="evaluation/">Run</a>
           <a href="leaderboard/">Leaderboard</a>
           <a href="tasks/">Tasks</a>
-          <a href="https://github.com/VectorSpaceLab/Search-SWE" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
     </header>
@@ -51,27 +51,27 @@
 
       <main id="main-content" class="home-document">
         <header class="home-intro">
-          <h1 class="sr-only">Search-SWE</h1>
-          <video id="overview-video" class="home-hero" controls playsinline preload="none" poster="assets/search-swe-cover.png" width="1920" height="1080" aria-label="Search-SWE overview video">
+          <h1 class="sr-only">Search-Engine Bench</h1>
+          <video id="overview-video" class="home-hero" controls playsinline preload="none" poster="assets/search-swe-cover.png" width="1920" height="1080" aria-label="Search-Engine Bench overview video">
             <source src="assets/search-swe-pr-demo.mp4" type="video/mp4" />
             <a href="assets/search-swe-pr-demo.mp4">Download the overview video</a>
           </video>
-          <p>Search-SWE evaluates whether coding agents can <strong>implement and optimize</strong> real search systems under fixed resource constraints.</p>
+          <p>Search-Engine Bench evaluates whether coding agents can <strong>implement and optimize</strong> real search systems under fixed resource constraints.</p>
           <div class="home-links">
-            <a href="evaluation/">Run Search-SWE <span aria-hidden="true">→</span></a>
+            <a href="evaluation/">Run Search-Engine Bench <span aria-hidden="true">→</span></a>
             <a href="leaderboard/">View leaderboard <span aria-hidden="true">→</span></a>
             <a href="tasks/">Browse tasks <span aria-hidden="true">→</span></a>
-            <a href="https://github.com/VectorSpaceLab/Search-SWE" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </header>
 
         <section id="introduction" class="home-section">
           <h2>Introduction</h2>
           <p>Search is a core capability in AI agent applications, from retrieving evidence for research assistants to locating code for software agents and grounding enterprise assistants in internal knowledge. Yet building an effective search system—or improving an existing one—requires substantial engineering expertise: choices in query understanding, indexing, retrieval, and ranking must balance relevance with latency and resource use. As coding agents become part of everyday software development, a natural question arises: <strong>can they also engineer effective search systems?</strong></p>
-          <p id="search-swe" class="section-followup">We introduce <strong>Search-SWE</strong>, a benchmark for evaluating coding agents on implementing and optimizing executable search systems. Its design centers on explicit task contracts, reproducible environments with fixed inputs, and task-specific resource budgets. Agents inspect their environment, write and test code, and iterate; a separate verifier evaluates the resulting system on held-out queries, checking functionality, retrieval quality, efficiency, and compliance with task rules. The benchmark measures working systems and the practical quality–efficiency trade-offs made during development.</p>
+          <p id="search-engine-bench" class="section-followup">We introduce <strong>Search-Engine Bench</strong>, a benchmark for evaluating coding agents on implementing and optimizing executable search systems. Its design centers on explicit task contracts, reproducible environments with fixed inputs, and task-specific resource budgets. Agents inspect their environment, write and test code, and iterate; a separate verifier evaluates the resulting system on held-out queries, checking functionality, retrieval quality, efficiency, and compliance with task rules. The benchmark measures working systems and the practical quality–efficiency trade-offs made during development.</p>
           <div class="home-demo">
             <div class="home-demo-heading">
-              <h3>Search-SWE in Action</h3>
+              <h3>Search-Engine Bench in Action</h3>
               <a href="assets/demo/" target="_blank" rel="noreferrer">Open interactive demo <span aria-hidden="true">↗</span></a>
             </div>
             <p id="demo-description">This demo follows <a href="tasks/long-document-reranking/">long-document reranking</a> end to end—showing how a coding agent interprets the specification, experiments with solutions, and submits a working system for isolated verification and held-out evaluation.</p>
@@ -137,20 +137,20 @@
         <section id="contribute" class="home-section">
           <div class="home-section-heading">
             <h2>Contributing</h2>
-            <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/docs/contributing/tasks.md" target="_blank" rel="noreferrer">Contribution guide <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/contributing/tasks.md" target="_blank" rel="noreferrer">Contribution guide <span aria-hidden="true">↗</span></a>
           </div>
-          <p>We welcome new tasks and improvements to tools and documentation. For agent-assisted task authoring, use the <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/.agents/skills/create-searchswe-task/SKILL.md" target="_blank" rel="noreferrer"><code>create-searchswe-task</code> skill</a>.</p>
+          <p>We welcome new tasks and improvements to tools and documentation. For agent-assisted task authoring, use the <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/.agents/skills/create-seb-task/SKILL.md" target="_blank" rel="noreferrer"><code>create-seb-task</code> skill</a>.</p>
           <ol class="contribution-steps">
             <li><strong>Create a task</strong><span>Fork the repository and work in a contribution branch. Create <code>tasks/&lt;task-name&gt;</code> with a unique name of up to five lowercase, hyphen-separated words, and record the authors.</span></li>
             <li><strong>Define the contract</strong><span>Specify inputs, interfaces, metrics and resource limits. Reuse the shared CPU/GPU images and add task dependencies; the launcher prepares the coding agent. Add a separate verifier and integrity audit, record services in <code>task.toml</code>, and pin inputs and hashes in <code>assets.json</code> with provenance and usage terms.</span></li>
-            <li><strong>Validate and refine</strong><span>Run package checks and verifier tests, then <code>search-swe run &lt;task-name&gt;</code>. Inspect trajectories, scores and judge health, fix issues, and revalidate affected checks. Record model feedback and the final tested revision in <code>VALIDATION.md</code>.</span></li>
+            <li><strong>Validate and refine</strong><span>Run package checks and verifier tests, then <code>seb-cli run &lt;task-name&gt;</code>. Inspect trajectories, scores and judge health, fix issues, and revalidate affected checks. Record model feedback and the final tested revision in <code>VALIDATION.md</code>.</span></li>
             <li><strong>Submit a PR</strong><span>Open a PR to <code>main</code> with task requirements, input provenance and validation evidence. Enable maintainer edits where available; state outstanding checks or hosting help needed.</span></li>
           </ol>
-          <p class="contribution-examples">Use one or two similar <a href="https://github.com/VectorSpaceLab/Search-SWE/tree/main/tasks" target="_blank" rel="noreferrer">reviewed tasks</a> as structural references and record them in <code>VALIDATION.md</code>. Maintainers use the <a href="https://github.com/VectorSpaceLab/Search-SWE/blob/main/.agents/skills/maintain-searchswe-task/SKILL.md" target="_blank" rel="noreferrer">task-review skill</a> for publication and merge checks.</p>
+          <p class="contribution-examples">Use one or two similar <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/tree/main/tasks" target="_blank" rel="noreferrer">reviewed tasks</a> as structural references and record them in <code>VALIDATION.md</code>. Maintainers use the <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/.agents/skills/maintain-seb-task/SKILL.md" target="_blank" rel="noreferrer">task-review skill</a> for publication and merge checks.</p>
         </section>
 
         <footer class="home-footer">
-          <span>Search-SWE · VectorSpaceLab</span>
+          <span>Search-Engine Bench · VectorSpaceLab</span>
           <a href="#top">Back to top ↑</a>
         </footer>
       </main>

@@ -57,7 +57,7 @@ def read_setting(task: dict) -> dict:
         else:
             preamble.append(lines[index])
         index += 1
-    expected = f'search-swe/{task["name"]}'
+    expected = f'search-engine-bench/{task["name"]}'
     if metadata.get("Task name", "").strip(TICK) != expected:
         raise ValueError(f"{source.name}: Task name must be {expected}")
     if title != task["title"]:
@@ -144,16 +144,16 @@ def header(prefix: str) -> str:
     return f"""<a class="skip-link" href="#main-content">Skip to content</a>
 <header class="home-header">
   <div class="home-header-inner">
-    <a class="home-brand" href="{prefix or './'}" aria-label="Search-SWE home">
+    <a class="home-brand" href="{prefix or './'}" aria-label="Search-Engine Bench home">
       <img src="{prefix}assets/logo.png" width="32" height="32" alt="" />
-      <span>Search-SWE</span>
+      <span>Search-Engine Bench</span>
     </a>
     <nav class="home-nav" aria-label="Main navigation">
       <a href="{prefix or './'}">Overview</a>
       <a href="{prefix}evaluation/">Run</a>
       <a href="{prefix}leaderboard/">Leaderboard</a>
       <a href="{prefix}tasks/" aria-current="{('page' if not prefix else 'true')}">Tasks</a>
-      <a href="https://github.com/VectorSpaceLab/Search-SWE" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>"""
@@ -161,7 +161,7 @@ def header(prefix: str) -> str:
 
 def footer() -> str:
     return """<footer class="home-footer">
-  <span>Search-SWE · VectorSpaceLab</span>
+  <span>Search-Engine Bench · VectorSpaceLab</span>
   <a href="#top">Back to top ↑</a>
 </footer>"""
 
@@ -175,7 +175,7 @@ def document(title: str, description: str, prefix: str, body: str) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="{esc(description)}" />
   <meta name="theme-color" content="#ffffff" />
-  <title>{esc(title)} — Search-SWE</title>
+  <title>{esc(title)} — Search-Engine Bench</title>
   <link rel="icon" type="image/png" href="{prefix}assets/logo.png" />
   <link rel="apple-touch-icon" href="{prefix}assets/logo.png" />
   <link rel="stylesheet" href="{prefix}home-sections.css?v=8" />
@@ -242,7 +242,7 @@ def catalog_page(tasks: list[dict]) -> str:
       <ul class="home-task-list">{cards}</ul>
     </section>""")
     count = f'{len(tasks)} task' + ('s' if len(tasks) != 1 else '')
-    return document("Task catalog", "Browse Search-SWE tasks for implementing and optimizing search systems.", "../", f"""
+    return document("Task catalog", "Browse Search-Engine Bench tasks for implementing and optimizing search systems.", "../", f"""
 <div class="home-layout">
   <aside class="home-sidebar catalog-sidebar">{directory(tasks)}</aside>
   <main id="main-content" class="home-document">
@@ -300,7 +300,7 @@ def detail_page(task: dict, tasks: list[dict], setting: dict) -> str:
     <aside class="task-directory"><a class="all-tasks-link" href="../../tasks/">← All tasks</a>{directory(tasks, task)}</aside>
     <article class="task-article">
       <header id="overview" class="task-article-header">
-        <div class="task-article-kicker"><span>{task["hardware"].upper()}</span>{task_name_control(task)}<a href="https://github.com/VectorSpaceLab/Search-SWE/tree/main/tasks/{esc(task['name'])}" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a></div>
+        <div class="task-article-kicker"><span>{task["hardware"].upper()}</span>{task_name_control(task)}<a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/tree/main/tasks/{esc(task['name'])}" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a></div>
         <h1>{esc(setting['title'])}</h1>
         <div class="task-summary">{setting['intro']}</div>
         <dl class="task-specs">{facts}</dl>
