@@ -9,7 +9,7 @@
     <link rel="icon" type="image/png" href="../assets/logo.png" />
     <link rel="apple-touch-icon" href="../assets/logo.png" />
     <link rel="stylesheet" href="../home-sections.css?v=8" />
-    <link rel="stylesheet" href="evaluation.css?v=2" />
+    <link rel="stylesheet" href="evaluation.css?v=3" />
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -49,11 +49,45 @@
       </header>
 
       <aside class="evaluation-requirements" aria-labelledby="requirements-title">
-        <h2 id="requirements-title">Before you start</h2>
+        <h2 id="requirements-title">Host requirements</h2>
         <div>
           <p>Python 3.12+, Git and native Linux x86_64 with <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/runtime.md#prerequisites" target="_blank" rel="noreferrer">local rootful Docker</a>. GPU tasks need an NVIDIA GPU, a CUDA 13.0-compatible driver and Container Toolkit. Check the <a href="../tasks/">selected tasks</a> for resources. Some tasks also require <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/runtime.md#bounded-task-storage" target="_blank" rel="noreferrer">sudo and FUSE</a> or have specific <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/runtime.md#linux-cgroups" target="_blank" rel="noreferrer">cgroup v1 and v2 requirements</a>. Run <code>seb-cli doctor</code> to check the host.</p>
-          <p>Enabled OpenRouter submission keys require a fixed <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/submission-models.md" target="_blank" rel="noreferrer">model allowlist</a>: <strong>47 models</strong> for the shared key, <strong>17</strong> for reasoning-query-rewriting. Apply it in OpenRouter before entering the key. Coding-agent and judge keys use separate model access.</p>
-          <p>The CLI checks these restrictions before saving settings or running tasks. Checks send short API requests; accepted requests may incur small charges.</p>
+        </div>
+      </aside>
+
+      <aside id="submission-keys" class="evaluation-notice" aria-labelledby="submission-keys-title">
+        <div class="evaluation-notice-header">
+          <div class="evaluation-notice-title-wrap">
+            <span class="evaluation-notice-badge">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.2 14.2 13H1.8L8 2.2Z"/><path d="M8 6.2v3.3"/><circle cx="8" cy="11.4" r=".5" fill="currentColor" stroke="none"/></svg>
+              Important
+            </span>
+            <h2 id="submission-keys-title">Submission API keys require fixed OpenRouter model allowlists</h2>
+          </div>
+          <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/submission-models.md" target="_blank" rel="noreferrer">Allowlist guide <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="evaluation-notice-lead">Before entering an enabled OpenRouter submission key, apply its exact <strong>Allowed Models</strong> list in <a href="https://openrouter.ai/docs/guides/features/guardrails" target="_blank" rel="noreferrer">OpenRouter Guardrails</a> and assign it directly to that key. Coding-agent and judge keys use separate model access.</p>
+        <div class="evaluation-allowlist-profiles">
+          <div class="evaluation-allowlist-card">
+            <div class="evaluation-allowlist-top">
+              <strong>Shared submission key</strong>
+              <span class="evaluation-allowlist-count">47 models</span>
+            </div>
+            <p class="evaluation-allowlist-key"><code>OPENROUTER_API_KEY</code></p>
+            <p class="evaluation-allowlist-breakdown">4 generation · 35 embedding · 8 rerank</p>
+          </div>
+          <div class="evaluation-allowlist-card">
+            <div class="evaluation-allowlist-top">
+              <strong><code>reasoning-query-rewriting</code></strong>
+              <span class="evaluation-allowlist-count">17 models</span>
+            </div>
+            <p class="evaluation-allowlist-key"><code>REASONING_QUERY_REWRITING_OPENROUTER_API_KEY</code></p>
+            <p class="evaluation-allowlist-breakdown">3 generation · 9 embedding · 5 rerank</p>
+          </div>
+        </div>
+        <div class="evaluation-notice-meta">
+          <p><strong>CLI validation gate:</strong> The CLI checks enabled submission keys before saving settings or running tasks and stops if restrictions fail validation. Checks send short out-of-list API requests; accepted requests may incur small charges.</p>
+          <p>View or export exact lists offline: <code>seb-cli submission-models</code> (with <code>--profile reasoning-query-rewriting</code> or <code>--json</code>).</p>
         </div>
       </aside>
 
@@ -79,6 +113,7 @@
               <pre><code>seb-cli run</code></pre>
               <p>The wizard finds your checkout or helps you clone one to <code>~/Search-Engine-Bench</code> or a custom path, then remembers its location.</p>
               <p>Choose your agent, provider, model and reasoning effort, enter missing keys, then select tasks and configure their services. Codex, Claude Code and Pi support integrated OpenRouter and direct routes, or <code>--provider native</code> for their Harbor adapters.</p>
+              <p class="evaluation-inline-note"><strong>Important:</strong> Enabled OpenRouter submission keys require the fixed <a href="#submission-keys">47-model / 17-model allowlists</a> in OpenRouter Guardrails before entering them; the CLI validates enabled keys and stops if restrictions fail.</p>
               <p>Antigravity CLI supports native mode and <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/agents.md#antigravity-cli-through-openrouter" target="_blank" rel="noreferrer">OpenRouter</a> with CLI 0.1.0 or later and a compatible checkout. <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/agents.md#claude-code-and-codex-subscriptions" target="_blank" rel="noreferrer">Claude Code and Codex subscriptions</a> use native mode with <code>--agent-config</code>.</p>
               <p>Registered Harbor agents such as Gemini CLI, OpenCode and OpenHands use <a href="https://github.com/VectorSpaceLab/Search-Engine-Bench/blob/main/docs/evaluation/agents.md#harbor-native-agents" target="_blank" rel="noreferrer">native mode</a>. Run <code>seb-cli agents --agent NAME --json</code> to check an agent’s routes, version options and trajectory support.</p>
               <p class="evaluation-hint"><strong>Default setting:</strong> Codex + OpenRouter + GPT-6 Luna (max).</p>
@@ -112,6 +147,7 @@
               <p>Select or clone a checkout and save your settings without starting an evaluation:</p>
               <pre><code>pip install search-engine-bench-cli
 seb-cli configure</code></pre>
+              <p class="evaluation-inline-note"><strong>Important:</strong> <code>seb-cli configure</code> checks enabled OpenRouter submission keys against the required <a href="#submission-keys">47-model / 17-model allowlists</a> before saving settings.</p>
             </div>
           </li>
           <li>
@@ -133,7 +169,7 @@ npx skills update run-seb-evaluation -p</code></pre>
               <p>Give your agent the checkout location, Python environment, model settings and tasks. For example:</p>
               <blockquote>Use run-seb-evaluation with the checkout at /path/to/Search-Engine-Bench. Run agentic-search and agentic-search-vectorless with Codex + OpenRouter + openai/gpt-6-luna, max reasoning and concurrency 2. Reuse my .env, monitor progress and report scores, verifier health and result paths.</blockquote>
               <p class="evaluation-hint">The agent coordinating the run can differ from the agent and model being evaluated.</p>
-              <p class="evaluation-hint">If keys are missing, the agent guides you through local prompts or your private <code>.env</code>. Keep key values out of chat.</p>
+              <p class="evaluation-hint">If keys are missing, the agent guides you through local prompts or your private <code>.env</code>; apply the required <a href="#submission-keys">OpenRouter allowlists</a> to submission keys first. Keep key values out of chat.</p>
             </div>
           </li>
         </ol>
